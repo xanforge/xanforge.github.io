@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check HTML files exist
+        run: |
+          test -f index.html
+          ls -la *.html
+          for file in *.html; do test -s "$file"; done
+      - name: Run site checker
+        run: |
+          if [ -f scripts/check_site.py ]; then
+            python scripts/check_site.py
+          fi
+      - name: Run tests
+        run: |
+          if [ -d tests ]; then
+            python -m unittest discover -s tests -v
+          fi
