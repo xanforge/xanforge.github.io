@@ -23,6 +23,9 @@ jobs:
           if [ -f scripts/check_site.py ]; then
             python scripts/check_site.py
           fi
+          if [ -f scripts/check_links.py ]; then
+            python scripts/check_links.py
+          fi
       - name: Run tests
         run: |
           if [ -d tests ]; then
