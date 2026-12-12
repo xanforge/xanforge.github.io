@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alien Season — Music Life Sim · XanForge</title>
+<meta name="description" content="A music life simulation game: take an underground rapper from phone recordings and street gigs to charting songs and stardom.">
+<meta name="google-adsense-account" content="ca-pub-3099958969351774">
+<style>
+:root{--bg:#07070d;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f4f1ff;--mut:#a7a3c2;--ember:#ff5a2a;--gold:#ffb02e;--vio:#8b5cf6;--grn:#2ee6a8;--red:#ff4d6d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(800px 450px at -10% 10%,rgba(255,90,42,.28),transparent 55%),var(--bg);color:var(--txt);min-height:100vh}
+a{color:#cdb8ff}header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(7,7,13,.72);border-bottom:1px solid var(--line)}
+nav{max-width:1080px;margin:auto;display:flex;gap:16px;flex-wrap:wrap;padding:13px 18px;font-size:.92rem}nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:#fff}
+main{max-width:1080px;margin:auto;padding:22px 16px 70px}
+.hero{border:1px solid var(--line);border-radius:26px;padding:26px;background:linear-gradient(135deg,rgba(255,90,42,.18),rgba(139,92,246,.16) 55%,rgba(255,255,255,.04));box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.kicker{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-size:.72rem;font-weight:800}
+h1{margin:.25rem 0;font-size:clamp(2rem,6vw,3.6rem);line-height:1.02}h2{margin:.2rem 0 .7rem;font-size:1.15rem}h3{margin:.2rem 0}
+.sub{color:var(--mut);max-width:65ch;line-height:1.55}
+.stage{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.pill{border:1px solid var(--line);background:rgba(0,0,0,.35);padding:8px 13px;border-radius:999px;font-size:.88rem}.pill b{color:var(--gold)}
+.progress{height:10px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;flex:1;min-width:160px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--ember),var(--gold),var(--vio));border-radius:99px;transition:width .5s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(8px)}
+.stat .lab{color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.12em}.stat .val{font-size:1.55rem;font-weight:850;margin-top:4px}.bar{height:7px;background:rgba(255,255,255,.1);border-radius:99px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.cols{display:grid;grid-template-columns:1.25fr .9fr;gap:14px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:14px 15px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--ember),#c62b6d);transition:transform .15s,filter .15s;text-align:left}
+button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+button small{display:block;font-weight:600;opacity:.85;margin-top:4px;line-height:1.35}
+button.alt{background:linear-gradient(135deg,#3b2a7a,var(--vio))}button.grn{background:linear-gradient(135deg,#087f5b,#12b981)}button.dark{background:rgba(255,255,255,.1);border:1px solid var(--line)}
+input,select{background:rgba(0,0,0,.4);border:1px solid var(--line);color:#fff;border-radius:12px;padding:11px 12px;font:inherit;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.song,.shopitem,.logitem{border-top:1px solid var(--line);padding:11px 0}.song:first-of-type,.shopitem:first-of-type{border-top:0}
+.mut{color:var(--mut);font-size:.9rem;line-height:1.5}.rank{font-weight:900;color:var(--gold);font-size:1.2rem}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;background:rgba(255,176,46,.16);color:var(--gold);font-size:.75rem;font-weight:800}
+#log{max-height:340px;overflow:auto}.logitem{font-size:.92rem;line-height:1.45}.logitem b{color:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;z-index:20;padding:16px}.modal.open{display:grid}
+.sheet{max-width:520px;width:100%;background:#14101f;border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#1d1730;border:1px solid var(--gold);color:#fff;padding:13px 18px;border-radius:14px;z-index:30;transition:transform .35s;max-width:92vw;text-align:center;font-weight:700}
+.toast.show{transform:translateX(-50%)}
+canvas{width:100%;height:130px}
+footer{color:var(--mut);text-align:center;padding:24px;font-size:.88rem}
+</style></head><body>
+<header><nav><a href="index.html">Home</a><a href="forge-browser.html">Forge Browser</a><a href="sev-journal.html">SEV Journal</a><a href="music-life-sim.html"><b style="color:#fff">Music Life Sim</b></a><a href="blog/index.html">Blog</a><a href="about.html">About</a></nav></header>
+<main>
+<section class="hero">
+<div class="kicker">XanForge presents · Music Life Sim</div>
+<h1>Alien Season</h1>
+<p class="sub">Underground rapper. Phone mic, no handouts, one shot. Record songs, freestyle in the streets, take gigs, promote smart, protect your health — and climb from nobody to charting star. Earned, not braggadocio.</p>
+<div class="row" style="max-width:560px;margin-top:14px"><input id="stageName" maxlength="28" aria-label="Stage name"><button class="dark" id="saveName" style="flex:0 0 auto;text-align:center">Set name</button></div>
+<div class="stage"><span class="pill">Day <b id="day">1</b></span><span class="pill">Stage <b id="stage">Underground</b></span><div class="progress" title="Progress to next stage"><i id="stageBar" style="width:2%"></i></div><span class="pill" id="nextStage"></span></div>
+</section>
+
+<section class="grid" id="stats"></section>
+
+<div class="cols">
+<div>
+<section class="card"><h2>Today — make a move</h2>
+<div class="row" style="margin-bottom:11px"><input id="songTitle" maxlength="40" placeholder="Song title (or leave blank, we cook one)"></div>
+<div class="actions">
+<button id="actRecord">🎙 Record song<small id="recordHint"></small></button>
+<button id="actFreestyle" class="alt">🔥 Freestyle<small>Street cypher. +Flow, +Buzz, small fan gain. −15 energy</small></button>
+<button id="actGig" class="grn">🎤 Take a gig<small id="gigHint"></small></button>
+<button id="actPromote" class="alt">📣 Promote<small id="promoteHint"></small></button>
+<button id="actPractice" class="dark">✍️ Write &amp; practice<small>+Flow, sharper pen. −10 energy</small></button>
+<button id="actRest" class="dark">🌙 Rest / next day<small>Restore energy &amp; health. Streams pay out, bills come due.</small></button>
+</div>
+<p class="mut" id="tip"></p></section>
+
+<section class="card" style="margin-top:14px"><h2>📈 Your chart</h2><canvas id="chartCanvas" width="640" height="130"></canvas><div id="songs"></div></section>
+</div>
+
+<div>
+<section class="card"><h2>🛠 Upgrades</h2><div id="shop"></div></section>
+<section class="card" style="margin-top:14px"><h2>🗞 The story so far</h2><div id="log"></div>
+<div class="row" style="margin-top:12px"><button class="dark" id="beatBtn" style="text-align:center">▶ Play beat</button><button class="dark" id="resetBtn" style="text-align:center">↺ New career</button></div>
+<p class="mut">Progress saves automatically on this device. No account, no real photo, no real name — just the music.</p></section>
+</div>
+</div>
+</main>
+<footer>© 2026 XanForge · Alien Season is a fictional life sim. Any resemblance to the grind is intentional.</footer>
+
+<div class="modal" id="eventModal" role="dialog" aria-modal="true"><div class="sheet"><div class="kicker">Life happens</div><h2 id="evTitle" style="font-size:1.5rem;margin-top:8px"></h2><p class="mut" id="evBody"></p><div class="actions" id="evChoices" style="grid-template-columns:1fr"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("en-NG");
+const money=n=>"₦"+fmt(n);
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const rand=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const KEY="alienSeason.v1";
+const STAGES=[[0,"Underground"],[500,"Local Buzz"],[5000,"Rising"],[25000,"City Name"],[100000,"National"],[500000,"Star"],[1000000,"Superstar"]];
+const SHOP=[
+{id:"mic1",icon:"🎙",name:"USB Mic",cost:45000,desc:"+12 song quality. No more phone-mic hiss.",q:12},
+{id:"mic2",icon:"🎧",name:"Studio Mic + Interface",cost:280000,desc:"+22 song quality. Clean, warm vocals.",q:22,need:"mic1"},
+{id:"booth",icon:"🚪",name:"Wardrobe Booth Treatment",cost:60000,desc:"+8 quality, +health on rest. Blankets become acoustics.",q:8},
+{id:"laptop",icon:"💻",name:"Laptop",cost:450000,desc:"+10 quality, promote 40% stronger. Mix anywhere.",q:10},
+{id:"studio",icon:"🏢",name:"Home Studio",cost:2500000,desc:"+30 quality. Your own room, your own sound.",q:30,need:"mic2"},
+{id:"team",icon:"👥",name:"Promo Team",cost:1200000,desc:"Buzz decays half as fast. Gigs pay +50%.",q:0},
+{id:"car",icon:"🚗",name:"Tour Car",cost:4000000,desc:"Gigs pay double. Pull up like a star.",q:0}];
+const TITLES=["Graveyard Shift","Outta Space","No Handouts","Alien Season","Built From Fragments","Page Outta Space","Interstellar","Odd One Out","Earned","Moniker","Jupiter","Strange Kind of Music","Never Handed","First Song Energy","Midnight in Warri"];
+const RIVALS=["Kid Comet","Mama Flex","DJ No Sleep","Lagos Phantom","Sister Static","Young Meridian","The Landlord","Aunty Algorithm"];
+let S;
+function fresh(){return{name:"Blxkhearted Xvn",day:1,money:15000,fans:37,energy:90,health:85,flow:20,buzz:8,songs:[],owned:[],log:[],history:[37],gigs:0,peak:0};}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()} if(!S.songs)S=fresh();}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));}
+function qualityBonus(){return SHOP.filter(u=>S.owned.includes(u.id)).reduce((a,u)=>a+u.q,0);}
+function stageIdx(){let i=0;STAGES.forEach((s,j)=>{if(S.fans>=s[0])i=j});return i;}
+function log(msg){S.log.unshift({d:S.day,msg});S.log=S.log.slice(0,60);}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200);}
+function spendEnergy(n){if(S.energy<n){toast("Too drained. Rest first — health is the real bag.");return false;}S.energy-=n;return true;}
+
+function render(){
+ $("day").textContent=S.day;$("stageName").value=S.name;
+ const i=stageIdx();$("stage").textContent=STAGES[i][1];
+ if(i<STAGES.length-1){const cur=STAGES[i][0],nxt=STAGES[i+1][0];$("stageBar").style.width=clamp((S.fans-cur)/(nxt-cur)*100,2,100)+"%";$("nextStage").innerHTML="Next: <b>"+STAGES[i+1][1]+"</b> at "+fmt(nxt)+" fans";}
+ else{$("stageBar").style.width="100%";$("nextStage").innerHTML="<b>Superstar.</b> You made it.";}
+ const stats=[["💰 Money",money(S.money),null],["👥 Fans",fmt(S.fans),null],["⚡ Energy",Math.round(S.energy)+"%",[S.energy,"var(--gold)"]],["❤️ Health",Math.round(S.health)+"%",[S.health,S.health<35?"var(--red)":"var(--grn)"]],["🎤 Flow",Math.round(S.flow),[clamp(S.flow,0,100),"var(--vio)"]],["🔥 Buzz",Math.round(S.buzz),[clamp(S.buzz,0,100),"var(--ember)"]]];
+ $("stats").innerHTML=stats.map(s=>'<div class="stat"><div class="lab">'+s[0]+'</div><div class="val">'+s[1]+'</div>'+(s[2]?'<div class="bar"><i style="width:'+clamp(s[2][0],0,100)+'%;background:'+s[2][1]+'"></i></div>':'')+'</div>').join("");
+ const recCost=S.owned.includes("studio")?0:2000;
+ $("recordHint").textContent="Quality from flow + gear. −25 energy"+(recCost?", "+money(recCost)+" studio time":"");
+ const gigPay=gigOffer();
+ $("gigHint").textContent=S.fans<200?"Unlocks at 200 fans. Build buzz first.":"Pays ~"+money(gigPay)+". −30 energy, +fans";
+ $("actGig").disabled=S.fans<200;
+ const promoCost=promoPrice();
+ $("promoteHint").textContent="Costs "+money(promoCost)+". Push your best song. −10 energy";
+ $("actPromote").disabled=S.money<promoCost||!S.songs.length;
+ $("actRecord").disabled=S.money<recCost;
+ $("tip").textContent=S.health<35?"⚠️ Health critical — rest before it costs you a week.":S.energy<25?"Energy low. One more move, then rest.":!S.songs.length?"First move: record your first song. Everything starts there.":S.fans<200?"Goal: 200 fans to unlock paid gigs. Freestyle + promote.":"Goal: "+(i<STAGES.length-1?fmt(STAGES[i+1][0])+" fans for "+STAGES[i+1][1]:"stay on top")+".";
+ // songs / chart
+ if(!S.songs.length)$("songs").innerHTML='<p class="mut">No songs yet. The chart is waiting for a name nobody knows.</p>';
+ else{
+  const sorted=[...S.songs].sort((a,b)=>b.streams-a.streams);
+  $("songs").innerHTML=sorted.map((s,j)=>{
+   const rivalStreams=S.fans*rand(2,9)+j*4000;
+   const rank=s.streams>rivalStreams*3?1:s.streams>rivalStreams?Math.ceil(rand(2,9)):Math.ceil(rand(10,60));
+   return '<div class="song"><span class="rank">#'+rank+'</span> <b>'+escapeHtml(s.title)+'</b> <span class="tag">Q'+Math.round(s.q)+'</span><div class="mut">'+fmt(s.streams)+' streams · day '+s.day+' · vs '+pick(RIVALS)+' on the chart</div></div>';}).join("");
+ }
+ $("shop").innerHTML=SHOP.map(u=>{
+  const owned=S.owned.includes(u.id),locked=u.need&&!S.owned.includes(u.need);
+  return '<div class="shopitem"><b>'+u.icon+' '+u.name+'</b> <span class="tag">'+(owned?"OWNED":money(u.cost))+'</span><div class="mut">'+u.desc+'</div>'+(owned?"":'<button class="dark" style="margin-top:8px;padding:9px 13px;text-align:center" data-buy="'+u.id+'" '+(S.money<u.cost||locked?"disabled":"")+'>'+(locked?"Needs previous gear":"Buy")+'</button>')+'</div>';}).join("");
+ document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+ $("log").innerHTML=S.log.length?S.log.map(l=>'<div class="logitem"><b>Day '+l.d+'</b> — '+l.msg+'</div>').join(""):'<p class="mut">Day one. Nobody knows the name yet.</p>';
+ drawChart();save();
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function drawChart(){const c=$("chartCanvas"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+ const h=S.history.slice(-30);if(h.length<2){x.fillStyle="#a7a3c2";x.font="15px system-ui";x.fillText("Fan growth chart appears after your first rest day.",14,60);return;}
+ const max=Math.max(...h)*1.15;x.beginPath();
+ h.forEach((v,j)=>{const px=14+j*(c.width-28)/(h.length-1),py=c.height-14-(v/max)*(c.height-34);j?x.lineTo(px,py):x.moveTo(px,py);});
+ x.strokeStyle="#ffb02e";x.lineWidth=3;x.stroke();
+ x.lineTo(c.width-14,c.height-14);x.lineTo(14,c.height-14);x.closePath();x.fillStyle="rgba(255,90,42,.18)";x.fill();
+ x.fillStyle="#a7a3c2";x.font="13px system-ui";x.fillText("Fans: "+fmt(h[h.length-1]),14,18);}
+function gigOffer(){let base=4000+S.fans*rand(6,14)+S.buzz*120;if(S.owned.includes("team"))base*=1.5;if(S.owned.includes("car"))base*=2;return Math.round(base);}
+function promoPrice(){return Math.round(5000+S.fans*2+S.buzz*150);}
+
+function gainFans(n,why){n=Math.round(n);S.fans=Math.max(0,S.fans+n);if(n>0&&S.fans>S.peak){S.peak=S.fans;}return n;}
+
+$("actRecord").onclick=()=>{const cost=S.owned.includes("studio")?0:2000;if(S.money<cost)return toast("Not enough for studio time.");if(!spendEnergy(25))return;
+ S.money-=cost;S.health=clamp(S.health-2,0,100);
+ const q=clamp(S.flow*.7+qualityBonus()+rand(-8,16),5,100);
+ const title=$("songTitle").value.trim()||pick(TITLES);$("songTitle").value="";
+ const streams=Math.round((S.fans*.6+S.buzz*22)*(q/40)*rand(.6,1.5))+Math.round(rand(30,300));
+ S.songs.push({title,q,streams,day:S.day});
+ const nf=gainFans(streams*.04+q*rand(.5,2));
+ S.buzz=clamp(S.buzz+q*.18,0,100);
+ log('Recorded <b>"'+escapeHtml(title)+'"</b> (quality '+Math.round(q)+'). '+fmt(streams)+' early streams, +'+fmt(nf)+' fans.');
+ toast(q>75?"That one is special. Quality "+Math.round(q)+" 🔥":"Song out: "+title+" (Q"+Math.round(q)+")");
+ maybeEvent(.22);render();};
+$("actFreestyle").onclick=()=>{if(!spendEnergy(15))return;const roll=rand(0,100)+S.flow*.4;
+ S.flow=clamp(S.flow+rand(1,3),0,100);S.buzz=clamp(S.buzz+rand(3,8),0,100);
+ const nf=gainFans(roll>85?rand(80,260)*(1+S.buzz/60):rand(8,60)*(1+S.buzz/80));
+ if(roll>85){log("Cypher went viral locally. The clip is everywhere. +"+fmt(nf)+" fans.");toast("Viral freestyle! +"+fmt(nf)+" fans 🔥");}
+ else{log("Freestyled at the spot. Respect earned, +"+fmt(nf)+" fans.");toast("+"+fmt(nf)+" fans");}
+ maybeEvent(.15);render();};
+$("actGig").onclick=()=>{if(!spendEnergy(30))return;S.health=clamp(S.health-rand(2,6),0,100);S.gigs++;
+ const pay=gigOffer();S.money+=pay;const nf=gainFans(rand(30,140)*(1+S.buzz/50)+S.fans*.01);
+ S.buzz=clamp(S.buzz+rand(4,10),0,100);
+ log("Gig #"+S.gigs+" done. Paid "+money(pay)+", +"+fmt(nf)+" fans in the room.");
+ toast("Gig paid "+money(pay)+" 🎤");maybeEvent(.25);render();};
+$("actPromote").onclick=()=>{const cost=promoPrice();if(S.money<cost||!S.songs.length)return;if(!spendEnergy(10))return;S.money-=cost;
+ const best=[...S.songs].sort((a,b)=>b.q-a.q)[0];let power=(best.q/50)*(S.owned.includes("laptop")?1.4:1);
+ const add=Math.round(rand(400,2400)*power*(1+S.buzz/40));best.streams+=add;
+ const nf=gainFans(add*.05);S.buzz=clamp(S.buzz+rand(5,12),0,100);
+ log('Promoted <b>"'+escapeHtml(best.title)+'"</b> for '+money(cost)+'. +'+fmt(add)+' streams, +'+fmt(nf)+' fans.');
+ toast("Promo working: +"+fmt(nf)+" fans 📣");maybeEvent(.15);render();};
+$("actPractice").onclick=()=>{if(!spendEnergy(10))return;S.flow=clamp(S.flow+rand(2,5),0,100);
+ log("Wrote till the page ran outta space. Flow now "+Math.round(S.flow)+".");toast("Flow up ✍️");render();};
+$("actRest").onclick=()=>{S.day++;S.energy=100;
+ S.health=clamp(S.health+(S.owned.includes("booth")?22:16),0,100);
+ let income=0,newStreams=0;
+ S.songs.forEach(s=>{const add=Math.round(s.streams*rand(.02,.07)*(1+S.buzz/90)+S.fans*rand(.02,.08));s.streams+=add;newStreams+=add;income+=add*1.6;});
+ income=Math.round(income);S.money+=income;
+ const nf=gainFans(newStreams*.015+S.buzz*rand(.4,1.6));
+ S.buzz=clamp(S.buzz*(S.owned.includes("team")?.93:.86),0,100);
+ let bills="";
+ if(S.day%7===0){const rent=12000+stageIdx()*9000;S.money-=rent;bills=" Weekly bills −"+money(rent)+".";
+  if(S.money<0){S.health=clamp(S.health-12,0,100);bills+=" Broke week — stress hits health. Gig or promote your way out.";}}
+ S.history.push(S.fans);
+ log("Slept. Streams paid "+money(income)+" ("+fmt(newStreams)+" new plays), +"+fmt(nf)+" fans overnight."+bills);
+ toast("Day "+S.day+" — streams paid "+money(income));
+ const i=stageIdx();if(STAGES[i][0]>0&&S.fans>=STAGES[i][0]&&S._stage!==i){S._stage=i;toast("New stage: "+STAGES[i][1]+" 🌟");log("<b>Stage up: "+STAGES[i][1]+".</b> The name is travelling.");}
+ maybeEvent(.3);render();};
+function buy(id){const u=SHOP.find(x=>x.id===id);if(!u||S.money<u.cost||S.owned.includes(id))return;S.money-=u.cost;S.owned.push(id);
+ log("Bought <b>"+u.name+"</b> for "+money(u.cost)+". "+u.desc);toast(u.icon+" "+u.name+" secured");render();}
+$("saveName").onclick=()=>{const v=$("stageName").value.trim();if(v){S.name=v;log("Stage name set: <b>"+escapeHtml(v)+"</b>.");toast("Name locked: "+v);render();}};
+$("resetBtn").onclick=()=>{if(confirm("Start a new career from underground? Current save is wiped.")){S=fresh();log("New career. Phone mic, big dreams.");render();toast("New career started");}};
+
+// Random life events with real choices
+const EVENTS=[
+{t:"A blog wants an interview",b:"Small blog, loyal readers. It costs your afternoon but the story travels.",c:[["Do it (−15 energy, +buzz/fans)",()=>{S.energy=clamp(S.energy-15,0,100);S.buzz=clamp(S.buzz+10,0,100);gainFans(120+S.fans*.02);}],["Skip it, stay in the booth",()=>{S.flow=clamp(S.flow+2,0,100);}]]},
+{t:"A bigger artist reposted your clip",b:"No tag at first — then the tag came. Your notifications are melting.",c:[["Ride the wave (+fans, +buzz)",()=>{gainFans(300+S.fans*.05);S.buzz=clamp(S.buzz+14,0,100);}],["Drop a song into the moment (−20 energy)",()=>{S.energy=clamp(S.energy-20,0,100);gainFans(500+S.fans*.07);}]]},
+{t:"Beat lease offer",b:"A producer offers an exclusive beat. It is not cheap, but it sounds like a hit.",c:[["Buy it (−₦35,000, +flow)",()=>{S.money-=35000;S.flow=clamp(S.flow+6,0,100);}],["Pass. Your pen carries anyway",()=>{}]]},
+{t:"You feel a cold coming",b:"Throat scratchy, body heavy. Push through or protect the instrument?",c:[["Rest properly (+health, −buzz)",()=>{S.health=clamp(S.health+18,0,100);S.buzz=clamp(S.buzz-4,0,100);}],["Push through (−health, +buzz)",()=>{S.health=clamp(S.health-14,0,100);S.buzz=clamp(S.buzz+6,0,100);}]]},
+{t:"Brand DM",b:"A local streetwear brand wants a shout-out post. Easy money, slight cringe.",c:[["Take the bag (+₦40,000)",()=>{S.money+=40000;S.buzz=clamp(S.buzz-2,0,100);}],["Protect the image (+buzz)",()=>{S.buzz=clamp(S.buzz+5,0,100);}]]},
+{t:"Old friend needs help",b:"Someone from before the music needs a small loan. Loyalty vs the budget.",c:[["Help them (−₦15,000, +health of conscience)",()=>{S.money-=15000;S.health=clamp(S.health+5,0,100);}],["Not this month. Focus.",()=>{S.flow=clamp(S.flow+2,0,100);}]]}];
+function maybeEvent(p){if(Math.random()>p)return;const ev=pick(EVENTS);
+ $("evTitle").textContent=ev.t;$("evBody").textContent=ev.b;
+ $("evChoices").innerHTML="";
+ ev.c.forEach(([label,fn])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>{fn();log("<b>"+ev.t+":</b> "+label.split("(")[0].trim()+".");$("eventModal").classList.remove("open");render();};$("evChoices").appendChild(b);});
+ $("eventModal").classList.add("open");}
+
+// Tiny synth beat (no audio files)
+let audio=null,beatTimer=null,step=0;
+$("beatBtn").onclick=()=>{if(beatTimer){clearInterval(beatTimer);beatTimer=null;$("beatBtn").textContent="▶ Play beat";return;}
+ audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+ const notes=[110,110,130.8,98,110,110,164.8,146.8];
+ beatTimer=setInterval(()=>{const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();
+  o.type=step%4===0?"sine":"triangle";o.frequency.value=step%4===0?55:notes[step%notes.length];
+  g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.24);step++;},300);
+ $("beatBtn").textContent="⏸ Stop beat";};
+
+load();if(!S.log.length)log("Career starts underground. Record the first song.");
+render();
+</script></body></html>
