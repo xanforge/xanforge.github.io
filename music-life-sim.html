@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alien Season — Music Life Sim · XanForge</title>
 <meta name="description" content="A music life simulation game: take an underground rapper from phone recordings and street gigs to charting songs and stardom.">
-<meta name="google-adsense-account" content="ca-pub-3099958969351774">
+<meta name="google-adsense-account" content="ca-pub-3099958969351774"><meta name="theme-color" content="#07070d"><link rel="manifest" href="music-life-sim.webmanifest"><link rel="icon" href="alien-season-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="alien-season-icon.svg">
 <style>
 :root{--bg:#07070d;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f4f1ff;--mut:#a7a3c2;--ember:#ff5a2a;--gold:#ffb02e;--vio:#8b5cf6;--grn:#2ee6a8;--red:#ff4d6d}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(800px 450px at -10% 10%,rgba(255,90,42,.28),transparent 55%),var(--bg);color:var(--txt);min-height:100vh}
@@ -45,7 +45,7 @@ footer{color:var(--mut);text-align:center;padding:24px;font-size:.88rem}
 <h1>Alien Season</h1>
 <p class="sub">Underground rapper. Phone mic, no handouts, one shot. Record songs, freestyle in the streets, take gigs, promote smart, protect your health — and climb from nobody to charting star. Earned, not braggadocio.</p>
 <div class="row" style="max-width:560px;margin-top:14px"><input id="stageName" maxlength="28" aria-label="Stage name"><button class="dark" id="saveName" style="flex:0 0 auto;text-align:center">Set name</button></div>
-<div class="stage"><span class="pill">Day <b id="day">1</b></span><span class="pill">Stage <b id="stage">Underground</b></span><div class="progress" title="Progress to next stage"><i id="stageBar" style="width:2%"></i></div><span class="pill" id="nextStage"></span></div>
+<div class="stage"><span class="pill">Age <b id="age">17</b></span><span class="pill">Day <b id="day">1</b></span><span class="pill">Fame <b id="fame">0</b></span><span class="pill">Stage <b id="stage">Underground</b></span><div class="progress" title="Progress to next stage"><i id="stageBar" style="width:2%"></i></div><span class="pill" id="nextStage"></span></div>
 </section>
 
 <section class="grid" id="stats"></section>
@@ -64,6 +64,18 @@ footer{color:var(--mut);text-align:center;padding:24px;font-size:.88rem}
 </div>
 <p class="mut" id="tip"></p></section>
 
+<section class="card" style="margin-top:14px"><h2>🧬 Life — age, people, choices</h2>
+<p class="mut">Every year brings a life event. Music is the career, but family, friends, love, rivals and health decide the story. Grow old, protect the legacy.</p>
+<div class="actions">
+<button id="actAgeUp" class="grn">🎂 Age up 1 year<small>Yearly streams, bills, ageing, and a life choice.</small></button>
+<button id="actFamily" class="dark">🏠 Call family<small>+Relationship, +health. −5 energy</small></button>
+<button id="actFriends" class="dark">🤝 Hang with friends<small>+Friends, +buzz. −10 energy</small></button>
+<button id="actPartner" class="alt">💜 Love life<small id="partnerHint"></small></button>
+<button id="actManager" class="alt">🧑‍💼 Manager<small id="managerHint"></small></button>
+<button id="actRival" class="dark">⚔️ Rival battle<small>Risk buzz for fans. −20 energy</small></button>
+</div><div id="rels" style="margin-top:12px"></div>
+<div class="row" style="margin-top:12px"><button class="dark" id="installBtn" style="text-align:center">📲 Install app (offline)</button></div>
+<p class="mut" id="legacyLine"></p></section>
 <section class="card" style="margin-top:14px"><h2>📈 Your chart</h2><canvas id="chartCanvas" width="640" height="130"></canvas><div id="songs"></div></section>
 </div>
 
@@ -101,8 +113,8 @@ const SHOP=[
 const TITLES=["Graveyard Shift","Outta Space","No Handouts","Alien Season","Built From Fragments","Page Outta Space","Interstellar","Odd One Out","Earned","Moniker","Jupiter","Strange Kind of Music","Never Handed","First Song Energy","Midnight in Warri"];
 const RIVALS=["Kid Comet","Mama Flex","DJ No Sleep","Lagos Phantom","Sister Static","Young Meridian","The Landlord","Aunty Algorithm"];
 let S;
-function fresh(){return{name:"Blxkhearted Xvn",day:1,money:15000,fans:37,energy:90,health:85,flow:20,buzz:8,songs:[],owned:[],log:[],history:[37],gigs:0,peak:0};}
-function load(){try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()} if(!S.songs)S=fresh();}
+function fresh(){return{name:"Blxkhearted Xvn",age:17,alive:true,rel:{family:70,friends:60,partner:0,manager:0,rival:35},partnerName:"",managerName:"",legacy:null,day:1,money:15000,fans:37,energy:90,health:85,flow:20,buzz:8,songs:[],owned:[],log:[],history:[37],gigs:0,peak:0};}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()} if(!S.songs)S=fresh(); S.age=S.age||17; S.alive=S.alive!==false; S.rel=S.rel||{family:70,friends:60,partner:0,manager:0,rival:35};}
 function save(){localStorage.setItem(KEY,JSON.stringify(S));}
 function qualityBonus(){return SHOP.filter(u=>S.owned.includes(u.id)).reduce((a,u)=>a+u.q,0);}
 function stageIdx(){let i=0;STAGES.forEach((s,j)=>{if(S.fans>=s[0])i=j});return i;}
@@ -111,7 +123,14 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show")
 function spendEnergy(n){if(S.energy<n){toast("Too drained. Rest first — health is the real bag.");return false;}S.energy-=n;return true;}
 
 function render(){
- $("day").textContent=S.day;$("stageName").value=S.name;
+ $("day").textContent=S.day;$("age").textContent=S.age;$("stageName").value=S.name;
+ const fame=Math.round(clamp(Math.log10(S.fans+10)*22+S.buzz*.35,0,100));$("fame").textContent=fame;
+ $("partnerHint").textContent=S.partnerName?("Date "+S.partnerName+". +Love, +health. −10 energy"):"Meet someone. Fame changes dating.";
+ $("managerHint").textContent=S.managerName?("Meet "+S.managerName+". +Buzz, better gigs."):(S.fans>=5000?"Hire a manager (₦500,000).":"Unlocks at 5,000 fans.");
+ $("actManager").disabled=!S.managerName&&S.fans<5000;
+ const relNames={family:"🏠 Family",friends:"🤝 Friends",partner:"💜 Partner"+(S.partnerName?" · "+escapeHtml(S.partnerName):""),manager:"🧑‍💼 Manager"+(S.managerName?" · "+escapeHtml(S.managerName):""),rival:"⚔️ Rival respect"};
+ $("rels").innerHTML=Object.keys(relNames).map(k=>'<div class="song"><b>'+relNames[k]+'</b> <span class="tag">'+Math.round(S.rel[k])+'%</span><div class="bar"><i style="width:'+clamp(S.rel[k],0,100)+'%;background:linear-gradient(90deg,var(--ember),var(--vio))"></i></div></div>').join("");
+ $("legacyLine").textContent=S.alive?("Legacy so far: "+fmt(S.peak||S.fans)+" peak fans · "+S.songs.length+" songs · "+S.gigs+" gigs. Death ends the run — legacy is scored."):"Career ended. Legacy scored below in the story log.";
  const i=stageIdx();$("stage").textContent=STAGES[i][1];
  if(i<STAGES.length-1){const cur=STAGES[i][0],nxt=STAGES[i+1][0];$("stageBar").style.width=clamp((S.fans-cur)/(nxt-cur)*100,2,100)+"%";$("nextStage").innerHTML="Next: <b>"+STAGES[i+1][1]+"</b> at "+fmt(nxt)+" fans";}
  else{$("stageBar").style.width="100%";$("nextStage").innerHTML="<b>Superstar.</b> You made it.";}
@@ -230,6 +249,64 @@ $("beatBtn").onclick=()=>{if(beatTimer){clearInterval(beatTimer);beatTimer=null;
   g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);
   o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.24);step++;},300);
  $("beatBtn").textContent="⏸ Stop beat";};
+
+// ---- Life sim layer: ageing, relationships, death & legacy (original content) ----
+const PARTNERS=["Ngozi","Tega","Amara","Femi","Zainab","Kelechi","Ruth","Damilola"];
+const MANAGERS=["Ms. Adeyemi","Uncle Bello","Coach Rita","Mr. Okonkwo"];
+const LIFE_EVENTS=[
+{age:[17,24],t:"A day job offer lands",b:"Steady pay, long hours. It funds the music but eats studio time.",c:[["Take it for a year (+₦600k, −flow)",()=>{S.money+=600000;S.flow=clamp(S.flow-5,0,100);S.health=clamp(S.health-6,0,100);}],["Bet on music only (+flow, +buzz)",()=>{S.flow=clamp(S.flow+6,0,100);S.buzz=clamp(S.buzz+6,0,100);}]]},
+{age:[17,30],t:"Family needs you home",b:"A family matter needs your presence and some money. They raised you; the studio can wait a week.",c:[["Show up (−₦80k, +family, +health)",()=>{S.money-=80000;S.rel.family=clamp(S.rel.family+18,0,100);S.health=clamp(S.health+8,0,100);}],["Send money, keep grinding (−₦40k, −family)",()=>{S.money-=40000;S.rel.family=clamp(S.rel.family-10,0,100);S.buzz=clamp(S.buzz+4,0,100);}]]},
+{age:[20,40],t:"A label scout is watching",b:"They like the numbers but want to soften your sound and own your masters.",c:[["Sign the deal (+₦2m, +fans, −flow)",()=>{S.money+=2000000;gainFans(20000+S.fans*.15);S.flow=clamp(S.flow-8,0,100);}],["Stay independent (+buzz, +rival respect)",()=>{S.buzz=clamp(S.buzz+12,0,100);S.rel.rival=clamp(S.rel.rival+15,0,100);}]]},
+{age:[25,50],t:"Your body sends a warning",b:"Years of late nights catch up. A doctor gives you the honest talk.",c:[["Change lifestyle (+health, −buzz)",()=>{S.health=clamp(S.health+22,0,100);S.buzz=clamp(S.buzz-6,0,100);}],["One more tour first (+money, −health)",()=>{S.money+=800000+S.fans*4;S.health=clamp(S.health-18,0,100);}]]},
+{age:[30,65],t:"Mentor the next generation",b:"Young artists from your area ask you to open doors you once begged at.",c:[["Mentor them (+legacy, +fans)",()=>{gainFans(5000+S.fans*.03);S.rel.friends=clamp(S.rel.friends+12,0,100);S.buzz=clamp(S.buzz+6,0,100);}],["Focus on your own catalogue (+flow)",()=>{S.flow=clamp(S.flow+7,0,100);}]]},
+{age:[18,45],t:"Old friend asks for a feature",b:"They believed in you early. The song might flop — or become a classic.",c:[["Do the feature (+friends, +fans)",()=>{S.rel.friends=clamp(S.rel.friends+16,0,100);gainFans(1000+S.fans*.04);}],["Charge full price (+₦300k, −friends)",()=>{S.money+=300000;S.rel.friends=clamp(S.rel.friends-14,0,100);}]]},
+{age:[40,90],t:"A lifetime honour is offered",b:"An award for influence, not just hits. The speech is yours to write.",c:[["Accept with gratitude (+fame, +fans)",()=>{gainFans(S.fans*.08+2000);S.buzz=clamp(S.buzz+10,0,100);}],["Decline, let the music speak (+rival respect)",()=>{S.rel.rival=clamp(S.rel.rival+18,0,100);}]]}];
+function showEvent(ev){$("evTitle").textContent=ev.t;$("evBody").textContent=ev.b;$("evChoices").innerHTML="";
+ ev.c.forEach(([label,fn])=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>{fn();log("<b>Age "+S.age+" — "+ev.t+":</b> "+label.split("(")[0].trim()+".");$("eventModal").classList.remove("open");checkDeath();render();};$("evChoices").appendChild(b);});
+ $("eventModal").classList.add("open");}
+function legacyScore(){return Math.round((S.peak||S.fans)/100+S.songs.length*25+S.gigs*10+Math.max(0,S.money)/50000+S.rel.family+S.rel.friends+S.age);}
+function die(cause){if(!S.alive)return;S.alive=false;const score=legacyScore();S.legacy={cause,score,age:S.age};
+ log("<b>"+escapeHtml(S.name)+" died at "+S.age+"</b> ("+cause+"). Legacy score <b>"+fmt(score)+"</b> · peak "+fmt(S.peak||S.fans)+" fans · "+S.songs.length+" songs · "+S.gigs+" gigs.");
+ $("evTitle").textContent="Legacy of "+S.name;
+ $("evBody").textContent="Died at "+S.age+" ("+cause+"). Legacy score "+fmt(score)+". Peak fans "+fmt(S.peak||S.fans)+", "+S.songs.length+" songs, "+S.gigs+" gigs, net worth "+money(Math.max(0,S.money))+". The catalogue keeps streaming in memory.";
+ $("evChoices").innerHTML="";const b=document.createElement("button");b.textContent="↺ Start a new life (new artist)";
+ b.onclick=()=>{S=fresh();log("A new underground artist picks up the mic.");$("eventModal").classList.remove("open");render();};
+ $("evChoices").appendChild(b);$("eventModal").classList.add("open");save();}
+function checkDeath(){if(!S.alive)return true;
+ if(S.health<=0){die("health collapse after years of grind");return true;}
+ const risk=S.age>85?.45:S.age>75?.22:S.age>65?.09:S.age>55?.03:0;
+ if(Math.random()<risk){die("natural causes");return true;}return false;}
+$("actAgeUp").onclick=()=>{if(!S.alive)return toast("This life has ended. Start a new one.");
+ S.age++;S.day+=365;S.energy=100;
+ let income=0,streams=0;S.songs.forEach(x=>{const add=Math.round(x.streams*rand(.25,.7)*(1+S.buzz/80));x.streams+=add;streams+=add;income+=add*1.6;});
+ income=Math.round(income);S.money+=income;
+ const bills=Math.round(250000+stageIdx()*350000+S.fans*1.2);S.money-=bills;
+ const nf=gainFans(streams*.02+S.buzz*rand(2,7));
+ S.health=clamp(S.health-(S.age>50?rand(4,10):S.age>35?rand(1,5):rand(0,2))+(S.rel.family>70?2:0),0,100);
+ ["family","friends","partner"].forEach(k=>{if(S.rel[k]>0)S.rel[k]=clamp(S.rel[k]-rand(0,5),0,100);});
+ S.history.push(S.fans);
+ log("<b>Turned "+S.age+".</b> Yearly streams paid "+money(income)+", bills −"+money(bills)+", +"+fmt(nf)+" fans.");
+ toast("Age "+S.age+" 🎂");
+ if(checkDeath()){render();return;}
+ const pool=LIFE_EVENTS.filter(e=>S.age>=e.age[0]&&S.age<=e.age[1]);
+ render();if(pool.length)showEvent(pick(pool));};
+$("actFamily").onclick=()=>{if(!spendEnergy(5))return;S.rel.family=clamp(S.rel.family+rand(6,14),0,100);S.health=clamp(S.health+5,0,100);log("Called family. Grounding. Family "+Math.round(S.rel.family)+"%.");render();};
+$("actFriends").onclick=()=>{if(!spendEnergy(10))return;S.rel.friends=clamp(S.rel.friends+rand(6,14),0,100);S.buzz=clamp(S.buzz+3,0,100);log("Time with friends — the ones who knew you before numbers.");render();};
+$("actPartner").onclick=()=>{if(!spendEnergy(10))return;
+ if(!S.partnerName){S.partnerName=pick(PARTNERS);S.rel.partner=45;log("Met <b>"+S.partnerName+"</b>. Something real might be starting.");toast("Met "+S.partnerName+" 💜");}
+ else{S.rel.partner=clamp(S.rel.partner+rand(6,15),0,100);S.health=clamp(S.health+6,0,100);log("Date with "+escapeHtml(S.partnerName)+". Love at "+Math.round(S.rel.partner)+"%.");}
+ render();};
+$("actManager").onclick=()=>{if(!S.managerName){if(S.fans<5000)return;if(S.money<500000)return toast("Manager retainer is ₦500,000.");S.money-=500000;S.managerName=pick(MANAGERS);S.rel.manager=60;log("Signed manager <b>"+S.managerName+"</b>. Business gets serious.");}
+ else{if(!spendEnergy(5))return;S.rel.manager=clamp(S.rel.manager+8,0,100);S.buzz=clamp(S.buzz+6,0,100);log("Strategy meeting with "+escapeHtml(S.managerName)+". Buzz up.");}render();};
+$("actRival").onclick=()=>{if(!spendEnergy(20))return;const win=Math.random()*100+S.flow*.5>75;
+ if(win){const nf=gainFans(200+S.fans*.03);S.rel.rival=clamp(S.rel.rival+12,0,100);S.buzz=clamp(S.buzz+10,0,100);log("Won the rival battle clean. +"+fmt(nf)+" fans, respect earned.");toast("Battle won ⚔️");}
+ else{S.buzz=clamp(S.buzz-8,0,100);S.rel.rival=clamp(S.rel.rival-6,0,100);log("Lost the battle on points. The clip stings — write harder.");toast("Battle lost. Come back stronger.");}render();};
+// PWA install + offline
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;});
+$("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;}
+ else toast("Use browser menu → Install app / Add to Home screen. Works offline after first load.");};
+if("serviceWorker" in navigator){navigator.serviceWorker.register("music-life-sim-sw.js").catch(()=>{});}
 
 load();if(!S.log.length)log("Career starts underground. Record the first song.");
 render();
