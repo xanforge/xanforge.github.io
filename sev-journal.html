@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEV Journal Tracker — XanForge</title><meta name="description" content="Log SEV trades by grade and market, enforce 1:8 minimum RR, track win rate and export CSV. Data stays in your browser.">
+<meta name="google-adsense-account" content="ca-pub-3099958969351774">
+<link rel="stylesheet" href="style.css"><style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#0e1830;border:1px solid #24365e;border-radius:14px;padding:16px}.stat b{font-size:1.7rem;display:block;color:#ffb347}
+label{display:block;font-size:.85rem;color:#a9b8cf;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #24365e;background:#0b1220;color:#e8eef7;font-size:1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+button{cursor:pointer;border:0}.btn2{background:#24365e;color:#e8eef7;padding:11px 16px;border-radius:10px;font-weight:700}.danger{background:#5e2430;color:#ffd7dc}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 6px;border-bottom:1px solid #24365e;text-align:left;vertical-align:top}.wrap{overflow-x:auto}
+.ok{color:#7ee2a0}.bad{color:#ff8f9d}.warn{color:#ffd166}.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:#24365e;font-size:.78rem;font-weight:700}
+#rrBox{font-size:1.05rem;padding:14px;border-radius:12px;background:#0e1830;border:1px solid #24365e;margin-top:14px}
+</style></head><body>
+<header><nav><a href="index.html">Home</a><a href="forge-browser.html">Forge Browser</a><a href="forge-dashboard.html">Forge Dashboard</a><a href="sev-journal.html">SEV Journal</a><a href="blog/index.html">Blog</a><a href="about.html">About</a></nav></header>
+<main>
+<h1>📓 SEV Journal Tracker</h1>
+<p>Structure Engulfing Volume, journaled properly. <strong>Rule: no storyline = no trade. Below 1:8 RR = no trade.</strong> Grade A = QM / SNRC1 first touch. Grade B = SNRC2 / QMM confirmation, half risk. Your trades are stored only in this browser (localStorage) — export CSV to back them up.</p>
+
+<div class="grid" id="stats"></div>
+
+<div class="card"><h2>🧮 RR calculator — 1:8 gate</h2>
+<div class="row"><div><label>Direction</label><select id="cDir"><option value="long">Long / Buy</option><option value="short">Short / Sell</option></select></div>
+<div><label>Risk amount ($, optional)</label><input id="cRisk" type="number" step="any" placeholder="10"></div></div>
+<div class="row"><div><label>Entry</label><input id="cEntry" type="number" step="any" placeholder="2357.84"></div>
+<div><label>Stop loss (beyond the wick)</label><input id="cSL" type="number" step="any" placeholder="2340.25"></div></div>
+<label>Take profit (opposing level)</label><input id="cTP" type="number" step="any" placeholder="2600.04">
+<div id="rrBox">Enter entry, SL and TP to check the setup.</div>
+<p><button class="btn" id="useCalc" type="button">Use these levels in the trade form ↓</button></p></div>
+
+<div class="card"><h2 id="formTitle">➕ Log a trade</h2>
+<form id="tradeForm">
+<div class="row"><div><label>Date</label><input id="fDate" type="date" required></div>
+<div><label>Market</label><input id="fMarket" list="markets" placeholder="XAUUSD, GER40, V75, 1HZ100V…" required><datalist id="markets"><option>XAUUSD</option><option>GER40</option><option>EURUSD</option><option>GBPUSD</option><option>BTCUSD</option><option>V50</option><option>V75</option><option>V100</option><option>1HZ75V</option><option>1HZ100V</option><option>Step Index</option></datalist></div></div>
+<div class="row"><div><label>Direction</label><select id="fDir"><option value="long">Long / Buy</option><option value="short">Short / Sell</option></select></div>
+<div><label>Grade</label><select id="fGrade"><option value="A">A — QM / SNRC1 first touch</option><option value="B">B — SNRC2 / QMM, half risk</option><option value="Watch">Watch — not taken</option></select></div></div>
+<div class="row"><div><label>Entry model</label><select id="fModel"><option>SNRC1</option><option>SNRC2</option><option>QM</option><option>QMC</option><option>QMM</option></select></div>
+<div><label>Timeframe cascade</label><input id="fTF" placeholder="H4 → H1 → M15"></div></div>
+<div class="row"><div><label>Entry price</label><input id="fEntry" type="number" step="any" required></div>
+<div><label>Stop loss</label><input id="fSL" type="number" step="any" required></div></div>
+<div class="row"><div><label>Take profit</label><input id="fTP" type="number" step="any" required></div>
+<div><label>Risk ($)</label><input id="fRisk" type="number" step="any" placeholder="10"></div></div>
+<div class="row"><div><label>Result</label><select id="fResult"><option value="open">Open / planned</option><option value="win">Win</option><option value="loss">Loss</option><option value="be">Break-even</option><option value="skipped">Skipped</option></select></div>
+<div><label>Actual R (optional, overrides auto)</label><input id="fActualR" type="number" step="any" placeholder="e.g. 8.5 or -1"></div></div>
+<label>Storyline / notes — HTF level, engulfing zone, FRVP confirmation</label><textarea id="fNotes" rows="3" placeholder="H4 key level tapped, wick rejection, close beyond, breakout on H1…"></textarea>
+<div id="formRR"></div>
+<p><button class="btn" type="submit" id="saveBtn">Save trade</button> <button class="btn2" type="button" id="cancelEdit" hidden>Cancel edit</button></p>
+<p class="muted" id="formMsg" aria-live="polite"></p>
+</form></div>
+
+<div class="card"><h2>📊 Win rate by grade</h2><div class="wrap"><table id="byGrade"></table></div>
+<h2>📊 Win rate by market</h2><div class="wrap"><table id="byMarket"></table></div>
+<h2>📈 Cumulative R (closed trades)</h2><canvas id="curve" width="820" height="220" style="width:100%;background:#0e1830;border-radius:12px"></canvas></div>
+
+<div class="card"><h2>🗂 Trades</h2>
+<div class="row"><div><label>Filter grade</label><select id="qGrade"><option value="">All grades</option><option>A</option><option>B</option><option>Watch</option></select></div>
+<div><label>Filter result</label><select id="qResult"><option value="">All results</option><option value="open">Open</option><option value="win">Win</option><option value="loss">Loss</option><option value="be">Break-even</option><option value="skipped">Skipped</option></select></div></div>
+<label>Search market / notes</label><input id="qSearch" placeholder="gold, QM, engulfing…">
+<p><button class="btn" id="exportCsv" type="button">⬇ Export CSV</button> <button class="btn2" id="exportJson" type="button">Export JSON backup</button> <label class="btn2" style="display:inline-block;margin:0">Import JSON<input id="importJson" type="file" accept=".json,application/json" hidden></label> <button class="btn2 danger" id="clearAll" type="button">Delete all</button></p>
+<div class="wrap"><table id="tradeTable"></table></div>
+<p class="muted" id="emptyMsg"></p></div>
+
+<p class="muted">SEV by Blxkhearted Xvn. Journaling tool only — not financial advice. Stats are only as honest as the trades you log; log losses too.</p>
+</main><footer><p class="muted">© 2026 XanForge · SEV Journal · Data never leaves your device.</p></footer>
+<script>
+"use strict";
+var KEY="sevJournal.v1", trades=[], editId=null;
+try{trades=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){trades=[]}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?null:v}
+function rrOf(dir,entry,sl,tp){if(entry==null||sl==null||tp==null)return null;var risk=dir==="long"?entry-sl:sl-entry,reward=dir==="long"?tp-entry:entry-tp;if(risk<=0||reward<=0)return{invalid:true,risk:risk,reward:reward};return{risk:risk,reward:reward,rr:reward/risk}}
+function minTP(dir,entry,sl){var risk=Math.abs(entry-sl);return dir==="long"?entry+8*risk:entry-8*risk}
+function fmt(n,d){return n==null||isNaN(n)?"—":Number(n).toFixed(d==null?2:d)}
+function save(){localStorage.setItem(KEY,JSON.stringify(trades))}
+function actualR(t){if(t.actualR!=null&&t.actualR!=="")return parseFloat(t.actualR);var r=rrOf(t.dir,t.entry,t.sl,t.tp);if(t.result==="win")return r&&!r.invalid?r.rr:null;if(t.result==="loss")return-1;if(t.result==="be")return 0;return null}
+function closed(list){return list.filter(function(t){return["win","loss","be"].indexOf(t.result)>=0})}
+function agg(list){var c=closed(list),w=c.filter(function(t){return t.result==="win"}).length,l=c.filter(function(t){return t.result==="loss"}).length;
+var rs=c.map(actualR).filter(function(x){return x!=null&&!isNaN(x)});var totalR=rs.reduce(function(a,b){return a+b},0);
+var planned=list.map(function(t){var r=rrOf(t.dir,t.entry,t.sl,t.tp);return r&&!r.invalid?r.rr:null}).filter(function(x){return x!=null});
+return{n:list.length,closed:c.length,wins:w,losses:l,winrate:(w+l)?w/(w+l)*100:null,totalR:totalR,expectancy:rs.length?totalR/rs.length:null,avgRR:planned.length?planned.reduce(function(a,b){return a+b},0)/planned.length:null}}
+function calcUpdate(){var dir=$("cDir").value,e=num("cEntry"),sl=num("cSL"),tp=num("cTP"),risk=num("cRisk"),r=rrOf(dir,e,sl,tp),box=$("rrBox");
+if(!r){box.textContent="Enter entry, SL and TP to check the setup.";return}
+if(r.invalid){box.innerHTML="<span class='bad'><strong>Invalid levels.</strong></span> For a "+dir+", SL and TP must sit on opposite sides of entry. Check direction.";return}
+var pass=r.rr>=8,min=minTP(dir,e,sl);
+box.innerHTML="Risk distance <strong>"+fmt(r.risk,4)+"</strong> · Reward distance <strong>"+fmt(r.reward,4)+"</strong> · RR <strong class='"+(pass?"ok":"bad")+"'>1:"+fmt(r.rr,2)+"</strong><br>"+
+(pass?"<span class='ok'><strong>✅ Passes the 1:8 gate.</strong></span>":"<span class='bad'><strong>⛔ Below 1:8 — no trade.</strong></span> TP must reach at least <strong>"+fmt(min,4)+"</strong> for 1:8 with this stop.")+
+(risk?"<br>Risk $"+fmt(risk)+" → potential profit <strong>$"+fmt(risk*r.rr)+"</strong> · break-even win rate needed: "+fmt(100/(1+r.rr),1)+"%":"<br>Break-even win rate needed: "+fmt(100/(1+r.rr),1)+"%")}
+["cDir","cEntry","cSL","cTP","cRisk"].forEach(function(id){$(id).addEventListener("input",calcUpdate)});
+$("useCalc").onclick=function(){$("fDir").value=$("cDir").value;$("fEntry").value=$("cEntry").value;$("fSL").value=$("cSL").value;$("fTP").value=$("cTP").value;$("fRisk").value=$("cRisk").value;formRR();$("fMarket").focus();window.scrollTo({top:$("tradeForm").offsetTop-20,behavior:"smooth"})};
+function formRR(){var r=rrOf($("fDir").value,num("fEntry"),num("fSL"),num("fTP")),el=$("formRR");
+if(!r){el.innerHTML="";return}
+if(r.invalid){el.innerHTML="<p class='bad'>Invalid levels for this direction.</p>";return}
+el.innerHTML="<p>Planned RR: <strong class='"+(r.rr>=8?"ok":"bad")+"'>1:"+fmt(r.rr,2)+"</strong>"+(r.rr>=8?" ✅ passes 1:8":" ⛔ below 1:8 — saving is blocked. Move TP to a real opposing level or skip it.")+"</p>"}
+["fDir","fEntry","fSL","fTP"].forEach(function(id){$(id).addEventListener("input",formRR)});
+$("fDate").value=new Date().toISOString().slice(0,10);
+$("tradeForm").addEventListener("submit",function(ev){ev.preventDefault();
+var t={id:editId||Date.now(),date:$("fDate").value,market:$("fMarket").value.trim(),dir:$("fDir").value,grade:$("fGrade").value,model:$("fModel").value,tf:$("fTF").value.trim(),entry:num("fEntry"),sl:num("fSL"),tp:num("fTP"),risk:num("fRisk"),result:$("fResult").value,actualR:$("fActualR").value===""?null:parseFloat($("fActualR").value),notes:$("fNotes").value.trim()};
+var r=rrOf(t.dir,t.entry,t.sl,t.tp);
+if(!r||r.invalid){$("formMsg").innerHTML="<span class='bad'>Check entry / SL / TP against direction.</span>";return}
+if(r.rr<8&&t.result!=="skipped"&&t.grade!=="Watch"){$("formMsg").innerHTML="<span class='bad'><strong>Blocked: 1:"+fmt(r.rr,2)+" is below 1:8.</strong> SEV rule — no trade. Log it as Watch/Skipped if you want it on record.</span>";return}
+if(editId){trades=trades.map(function(x){return x.id===editId?t:x});editId=null;$("formTitle").textContent="➕ Log a trade";$("saveBtn").textContent="Save trade";$("cancelEdit").hidden=true}
+else trades.unshift(t);
+save();render();ev.target.reset();$("fDate").value=new Date().toISOString().slice(0,10);$("formRR").innerHTML="";$("formMsg").innerHTML="<span class='ok'>Saved ✅ 1:"+fmt(r.rr,2)+" "+esc(t.market)+" grade "+esc(t.grade)+"</span>"});
+$("cancelEdit").onclick=function(){editId=null;$("tradeForm").reset();$("fDate").value=new Date().toISOString().slice(0,10);$("formTitle").textContent="➕ Log a trade";$("saveBtn").textContent="Save trade";$("cancelEdit").hidden=true};
+function groupTable(el,groups){var h="<tr><th>Group</th><th>Trades</th><th>Closed</th><th>W–L</th><th>Win rate</th><th>Avg planned RR</th><th>Total R</th><th>Expectancy</th></tr>";
+Object.keys(groups).sort().forEach(function(k){var a=agg(groups[k]);h+="<tr><td><strong>"+esc(k)+"</strong></td><td>"+a.n+"</td><td>"+a.closed+"</td><td>"+a.wins+"–"+a.losses+"</td><td>"+(a.winrate==null?"—":fmt(a.winrate,1)+"%")+"</td><td>"+(a.avgRR==null?"—":"1:"+fmt(a.avgRR,1))+"</td><td class='"+(a.totalR>=0?"ok":"bad")+"'>"+fmt(a.totalR,2)+"R</td><td>"+(a.expectancy==null?"—":fmt(a.expectancy,2)+"R")+"</td></tr>"});
+$(el).innerHTML=Object.keys(groups).length?h:"<tr><td class='muted'>No trades yet.</td></tr>"}
+function drawCurve(){var cv=$("curve"),ctx=cv.getContext("2d");ctx.clearRect(0,0,cv.width,cv.height);
+var c=closed(trades.slice().reverse()).map(actualR).filter(function(x){return x!=null});if(!c.length){ctx.fillStyle="#a9b8cf";ctx.font="16px system-ui";ctx.fillText("Close some trades and your cumulative R curve appears here.",20,110);return}
+var pts=[0],s=0;c.forEach(function(x){s+=x;pts.push(s)});var min=Math.min.apply(null,pts.concat([0])),max=Math.max.apply(null,pts.concat([0])),pad=(max-min)*0.15||1;min-=pad;max+=pad;
+function X(i){return 30+i*(cv.width-60)/Math.max(1,pts.length-1)}function Y(v){return cv.height-25-(v-min)*(cv.height-50)/(max-min)}
+ctx.strokeStyle="#24365e";ctx.beginPath();ctx.moveTo(30,Y(0));ctx.lineTo(cv.width-30,Y(0));ctx.stroke();
+ctx.strokeStyle="#ffb347";ctx.lineWidth=3;ctx.beginPath();pts.forEach(function(v,i){i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v))});ctx.stroke();
+ctx.fillStyle="#e8eef7";ctx.font="15px system-ui";ctx.fillText(fmt(s,2)+"R total",X(pts.length-1)-90,Y(s)-12)}
+function render(){var a=agg(trades);
+$("stats").innerHTML=[["Trades logged",a.n],["Closed",a.closed],["Win rate",a.winrate==null?"—":fmt(a.winrate,1)+"%"],["W – L",a.wins+" – "+a.losses],["Total R",fmt(a.totalR,2)+"R"],["Expectancy / trade",a.expectancy==null?"—":fmt(a.expectancy,2)+"R"],["Avg planned RR",a.avgRR==null?"—":"1:"+fmt(a.avgRR,1)],["Open / planned",trades.filter(function(t){return t.result==="open"}).length]].map(function(x){return"<div class='stat'><span class='muted'>"+x[0]+"</span><b>"+x[1]+"</b></div>"}).join("");
+var bg={},bm={};trades.forEach(function(t){(bg[t.grade]=bg[t.grade]||[]).push(t);(bm[t.market]=bm[t.market]||[]).push(t)});
+groupTable("byGrade",bg);groupTable("byMarket",bm);drawCurve();
+var qg=$("qGrade").value,qr=$("qResult").value,qs=$("qSearch").value.toLowerCase();
+var list=trades.filter(function(t){return(!qg||t.grade===qg)&&(!qr||t.result===qr)&&(!qs||(t.market+" "+t.model+" "+t.notes).toLowerCase().indexOf(qs)>=0)});
+var h="<tr><th>Date</th><th>Market</th><th>Grade / model</th><th>Entry → SL → TP</th><th>RR</th><th>Risk</th><th>Result</th><th></th></tr>";
+list.forEach(function(t){var r=rrOf(t.dir,t.entry,t.sl,t.tp),ar=actualR(t);
+h+="<tr><td>"+esc(t.date)+"</td><td><strong>"+esc(t.market)+"</strong><br><span class='muted'>"+esc(t.dir)+(t.tf?" · "+esc(t.tf):"")+"</span>"+(t.notes?"<br><span class='muted'>"+esc(t.notes)+"</span>":"")+"</td><td><span class='pill'>"+esc(t.grade)+"</span> "+esc(t.model)+"</td><td>"+fmt(t.entry,4)+" → "+fmt(t.sl,4)+" → "+fmt(t.tp,4)+"</td><td class='"+(r&&r.rr>=8?"ok":"bad")+"'>"+(r&&!r.invalid?"1:"+fmt(r.rr,2):"—")+"</td><td>"+(t.risk?"$"+fmt(t.risk):"—")+"</td><td>"+esc(t.result)+(ar!=null?"<br><strong class='"+(ar>=0?"ok":"bad")+"'>"+fmt(ar,2)+"R</strong>":"")+"</td><td><button class='btn2' data-edit='"+t.id+"'>Edit</button> <button class='btn2 danger' data-del='"+t.id+"'>✕</button></td></tr>"});
+$("tradeTable").innerHTML=list.length?h:"";$("emptyMsg").textContent=list.length?"":"No trades match. Log your first setup above — remember, below 1:8 it does not get saved as a taken trade.";
+document.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(confirm("Delete this trade?")){trades=trades.filter(function(t){return t.id!=b.dataset.del});save();render()}}});
+document.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){var t=trades.filter(function(x){return x.id==b.dataset.edit})[0];if(!t)return;editId=t.id;
+$("fDate").value=t.date;$("fMarket").value=t.market;$("fDir").value=t.dir;$("fGrade").value=t.grade;$("fModel").value=t.model;$("fTF").value=t.tf||"";$("fEntry").value=t.entry;$("fSL").value=t.sl;$("fTP").value=t.tp;$("fRisk").value=t.risk||"";$("fResult").value=t.result;$("fActualR").value=t.actualR==null?"":t.actualR;$("fNotes").value=t.notes||"";
+$("formTitle").textContent="✏️ Edit trade";$("saveBtn").textContent="Update trade";$("cancelEdit").hidden=false;formRR();window.scrollTo({top:$("tradeForm").offsetTop-20,behavior:"smooth"})}})}
+["qGrade","qResult","qSearch"].forEach(function(id){$(id).addEventListener("input",render)});
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+$("exportCsv").onclick=function(){var rows=[["date","market","direction","grade","model","timeframes","entry","sl","tp","planned_rr","risk_usd","result","actual_r","notes"]];
+trades.forEach(function(t){var r=rrOf(t.dir,t.entry,t.sl,t.tp);rows.push([t.date,t.market,t.dir,t.grade,t.model,t.tf||"",t.entry,t.sl,t.tp,r&&!r.invalid?r.rr.toFixed(2):"",t.risk||"",t.result,actualR(t)==null?"":actualR(t).toFixed(2),t.notes||""])});
+download("sev-journal.csv",rows.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n"),"text/csv")};
+$("exportJson").onclick=function(){download("sev-journal-backup.json",JSON.stringify(trades,null,2),"application/json")};
+$("importJson").addEventListener("change",function(){var f=this.files[0];if(!f)return;f.text().then(function(txt){try{var data=JSON.parse(txt);if(!Array.isArray(data))throw 0;if(confirm("Import "+data.length+" trades? This replaces current journal.")){trades=data;save();render()}}catch(e){alert("That file is not a valid SEV journal backup.")}})});
+$("clearAll").onclick=function(){if(trades.length&&confirm("Delete ALL "+trades.length+" trades? Export CSV first if unsure.")){trades=[];save();render()}};
+calcUpdate();render();
+</script></body></html>
