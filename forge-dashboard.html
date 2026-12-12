@@ -17,7 +17,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 6px;
 <p>Forge Browser control room: downloads, tester feedback, Pro waitlist, changelog and the Play Store launch checklist.</p>
 
 <div class="grid">
-<div class="stat"><span class="muted">Current version</span><b>0.3.6</b><span class="muted">5.8 MB · Android 8.0+</span></div>
+<div class="stat"><span class="muted">Current version</span><b>0.3.7</b><span class="muted">5.6 MB · Android 8.0+</span></div>
 <div class="stat"><span class="muted">Downloads from this device</span><b id="dlCount">0</b><span class="muted">Counted locally in your browser</span></div>
 <div class="stat"><span class="muted">Total public downloads</span><b>—</b><span class="muted">Not tracked yet. No fake numbers: real totals start when Forge is on Play / analytics is added.</span></div>
 <div class="stat"><span class="muted">Tester feedback saved</span><b id="fbCount">0</b><span class="muted">On this device</span></div>
@@ -36,7 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 6px;
 <div class="row"><div><label>Your name</label><input id="fbName" placeholder="Name or nickname"></div>
 <div><label>Email (for Play closed test)</label><input id="fbEmail" type="email" placeholder="you@example.com"></div></div>
 <div class="row"><div><label>Phone model</label><input id="fbPhone" placeholder="e.g. Infinix SMART 8"></div>
-<div><label>Forge version</label><input id="fbVersion" value="0.3.6"></div></div>
+<div><label>Forge version</label><input id="fbVersion" value="0.3.7"></div></div>
 <label>Rating</label><div class="stars" id="stars"><button type="button" data-s="1">★</button><button type="button" data-s="2">★</button><button type="button" data-s="3">★</button><button type="button" data-s="4">★</button><button type="button" data-s="5">★</button></div>
 <label>What worked / what broke?</label><textarea id="fbText" rows="4" required placeholder="Quick-access tiles, video download button, news feed, short videos, crashes…"></textarea>
 <p><button class="btn" type="submit">Save feedback</button></p><p class="muted" id="fbMsg" aria-live="polite"></p>
@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 6px;
 <p class="muted">Progress is saved in this browser. Items marked done were verified during the build; untick anything that regresses.</p></div>
 
 <div class="card"><h2>📝 Changelog</h2>
-<h3>0.3.6 — 12 Dec 2026 · current</h3><ul><li>Phone file manager: media access, scan, Photos/Videos/Music/Documents/Downloads/Apps/Zips/WhatsApp/Instagram counts + sizes.</li><li>Junk clean picker: cache, large files/videos, old downloads, duplicates.</li><li>111 tests passing.</li></ul><h3>0.3.3 — 12 Dec 2026</h3><ul><li>Every quick-access tile hardened; brand logos; real news + short videos; crash log.</li></ul>
+<h3>0.3.7 — 12 Dec 2026 · current</h3><ul><li>Premium ember/glass UI, haptics, spring motion, skeleton shimmer, personalized greeting, dynamic day/night theme.</li><li>Status Saver auto-locates the .Statuses folder; thumbnail grid with filters.</li><li>Smart summary (on-device), PIN lock, tab carousel, split tabs, widget, screenshot annotate, background music, converter, novel reader, clipboard, per-site stats.</li><li>Local tools: price tracker, job alerts, crypto/forex, expenses, habit streaks, accent themes. Cloud sync/extensions/AI chat honest coming soon.</li><li>126 tests passing.</li></ul><h3>0.3.6 — 12 Dec 2026</h3><ul><li>Phone file manager: media access, scan, Photos/Videos/Music/Documents/Downloads/Apps/Zips/WhatsApp/Instagram counts + sizes.</li><li>Junk clean picker: cache, large files/videos, old downloads, duplicates.</li><li>111 tests passing.</li></ul><h3>0.3.3 — 12 Dec 2026</h3><ul><li>Every quick-access tile hardened; brand logos; real news + short videos; crash log.</li></ul>
 <h3>0.3.2 — 12 Dec 2026</h3><ul><li>Crash/freeze fixes: intent links, renderer recovery, media scanner throttling, missing WebView handlers. 89 tests.</li></ul>
 <h3>0.3.1 — 12 Dec 2026</h3><ul><li>AdMob integrated: 3 rewarded ads unlock downloads for 24 hours, banner on home/downloads, capped interstitials, consent flow. Debug build = test ads.</li></ul>
 <h3>0.3.0 — 12 Dec 2026</h3><ul><li>Chrome-style features: omnibox autocomplete, tab groups, reading list, offline pages, QR share, screenshot, voice search, per-site settings, phishing warnings, picture-in-picture, download scheduling, force-dark, zoom. 70 tests.</li></ul>
@@ -84,7 +84,7 @@ var FB="forgeFeedback.v1",feedback=load(FB),rating=0;
 document.querySelectorAll("#stars button").forEach(function(b){b.onclick=function(){rating=parseInt(b.dataset.s,10);document.querySelectorAll("#stars button").forEach(function(x){x.classList.toggle("on",parseInt(x.dataset.s,10)<=rating)})}});
 $("fbForm").addEventListener("submit",function(e){e.preventDefault();
 feedback.unshift({date:new Date().toISOString().slice(0,10),name:$("fbName").value.trim(),email:$("fbEmail").value.trim(),phone:$("fbPhone").value.trim(),version:$("fbVersion").value.trim(),rating:rating,text:$("fbText").value.trim()});
-store(FB,feedback);renderFb();e.target.reset();$("fbVersion").value="0.3.6";rating=0;document.querySelectorAll("#stars button").forEach(function(x){x.classList.remove("on")});
+store(FB,feedback);renderFb();e.target.reset();$("fbVersion").value="0.3.7";rating=0;document.querySelectorAll("#stars button").forEach(function(x){x.classList.remove("on")});
 $("fbMsg").innerHTML="<span class='ok'>Saved ✅ Thank you — export CSV to send it in.</span>"});
 function renderFb(){$("fbCount").textContent=feedback.length;var rs=feedback.map(function(f){return f.rating}).filter(Boolean);
 $("fbAvg").textContent=rs.length?(rs.reduce(function(a,b){return a+b},0)/rs.length).toFixed(1)+" ★":"—";
