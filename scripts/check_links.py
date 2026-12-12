@@ -112,7 +112,7 @@ def main():
                    "$150", "$250", "$450", "$750", "$200", "$500",
                    "50% deposit", "7 days",
                    "xandamaestro@gmail.com", "+2347037950212",
-                   "godbless-niboro-985562436", "Godbless Niboro"):
+                   "Blxkhearted Xvn"):
         if needle not in index:
             errors.append(f"index.html: required content missing: {needle}")
     order = [index.find(s) for s in ("telegram-lead-alert-bot", "telegram-api-monitor",
