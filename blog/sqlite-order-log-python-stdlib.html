@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Spreadsheet Is Not a Database: A Small-Business Order Log in Python's Standard Library</title><meta name="description" content="Move a small-business order log from a fragile spreadsheet to SQLite using only Python's standard library — integer kobo for money, parameterised queries, no installs.">
+<meta name="google-adsense-account" content="ca-pub-3099958969351774">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><nav><a href="../index.html">Home</a><a href="../forge-browser.html">Forge Browser</a><a href="../blog/index.html">Blog</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav></header>
+<main><h1>Your Spreadsheet Is Not a Database: A Small-Business Order Log in Python's Standard Library</h1><p class='muted'>15 December 2026 · XanForge</p>
+<p>A spreadsheet is fine for a price list. It is a risky place for orders: one sorted column, one overwritten cell, one duplicated row, and “who still owes me money?” stops having a trustworthy answer. SQLite fixes that, and it already ships with Python — nothing to install, no server to run, one file you can back up.</p>
+<h2>Two decisions that prevent the classic bugs</h2>
+<p><strong>Store money as integer kobo, not floats.</strong> Binary floats cannot represent every decimal amount exactly, so totals drift by a kobo here and there. <code>125050</code> kobo is exactly ₦1,250.50, every time. Divide by 100 only when displaying.</p>
+<p><strong>Never build SQL by string formatting.</strong> Customer names contain apostrophes, and a name pasted into a query string can break it — or worse, hijack it. The <code>?</code> placeholders below let SQLite treat every value as data, never as SQL.</p>
+<h2>The whole order log</h2>
+<pre>import sqlite3
+
+# Money is stored as integer kobo: 125050 means ₦1,250.50.
+# Floats cannot represent every decimal amount exactly.
+with sqlite3.connect("orders.db") as db:
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS orders (
+            id INTEGER PRIMARY KEY,
+            customer TEXT NOT NULL,
+            item TEXT NOT NULL,
+            amount_kobo INTEGER NOT NULL CHECK (amount_kobo &gt;= 0),
+            paid INTEGER NOT NULL DEFAULT 0 CHECK (paid IN (0, 1))
+        )
+    """)
+    # ? placeholders: customer text can never break or hijack the query.
+    db.execute(
+        "INSERT INTO orders (customer, item, amount_kobo, paid) VALUES (?, ?, ?, ?)",
+        ("Adaeze", "2x Ankara tote", 125050, 0),
+    )
+    unpaid_kobo = db.execute(
+        "SELECT COALESCE(SUM(amount_kobo), 0) FROM orders WHERE paid = 0"
+    ).fetchone()[0]
+
+print(f"Unpaid total: ₦{unpaid_kobo / 100:,.2f}")</pre>
+<p>Run it and it records one unpaid order, then prints <code>Unpaid total: ₦1,250.50</code>. Each run adds one order — in a real tool that insert becomes a function called from a form, a bot, or a command-line prompt, while the table and the unpaid-total query stay exactly as they are.</p>
+<h2>Why the CHECK constraints matter</h2>
+<p><code>CHECK (amount_kobo &gt;= 0)</code> and <code>CHECK (paid IN (0, 1))</code> mean bad data is rejected at the door instead of quietly corrupting your totals later. A spreadsheet accepts anything you type; a database can refuse nonsense. That refusal is the feature.</p>
+<h2>Where to take it next</h2>
+<p>Add a <code>created_at</code> timestamp, mark orders paid with an <code>UPDATE ... WHERE id = ?</code>, and back up the single <code>orders.db</code> file somewhere off the device. When the log outgrows one person, the same table design moves to a hosted database unchanged — the kobo and placeholder habits carry over.</p>
+<p>Building small-business automation like this is the day job at XanForge: lead alerts, order logs, and workflow tools in Python. More projects live on <a href="https://github.com/xanforge">github.com/xanforge</a>.</p></main><footer><p class="muted">© 2026 XanForge · AI Tool Maestro · Forge Browser. Built phone-first in Nigeria.</p></footer></body></html>
