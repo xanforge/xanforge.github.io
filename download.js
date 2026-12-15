@@ -15,7 +15,7 @@
       var chunks = [];
       for (var p = 1; p <= PARTS; p++) {
         btn.textContent = "Downloading… " + Math.round((p - 1) / PARTS * 100) + "%";
-        setStatus("Downloading Forge Browser (5.9 MB), part " + p + " of " + PARTS + "… keep this page open.");
+        setStatus("Downloading Forge Browser (6.3 MB), part " + p + " of " + PARTS + "… keep this page open.");
         var name = "downloads/forge-browser.apk.b64.part" + String(p).padStart(2, "0");
         var res = await fetch(name);
         if (!res.ok) res = await fetch("https://xanforge.github.io/" + name);
