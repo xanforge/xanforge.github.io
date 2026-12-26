@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Excel Ate Your ₦ Sign: utf-8-sig and CSVs That Open Clean</title><meta name="description" content="Why ₦ turns into â‚¦ when a Python CSV opens in Excel, and the one-word fix: write with utf-8-sig, read with utf-8-sig. Standard library only.">
 <meta name="google-adsense-account" content="ca-pub-3099958969351774">
-<link rel="stylesheet" href="../style.css"></head><body>
-<header><nav><a href="../index.html">Home</a><a href="../forge-browser.html">Forge Browser</a><a href="../blog/index.html">Blog</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a><a href="../contact.html">Contact</a></nav></header>
-<main><h1>Excel Ate Your ₦ Sign: utf-8-sig and CSVs That Open Clean</h1><p class='muted'>24 December 2026 · XanForge</p>
+<link rel="stylesheet" href="../style.css"><link rel="canonical" href="https://xanforge.github.io/blog/excel-naira-sign-utf-8-sig-csv.html"></head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a href="../index.html">Home</a><a href="../portfolio.html">Portfolio</a><a href="../forge-browser.html">Forge Browser</a><a href="../blog/index.html" aria-current="page">Blog</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav></header>
+<main id="main"><h1>Excel Ate Your ₦ Sign: utf-8-sig and CSVs That Open Clean</h1><p class='muted'>24 December 2026 · XanForge</p>
 <p>Your export code is correct, the file is correct, and the customer still opens it in Excel and sees <code>â‚¦1,250.50</code> where ₦1,250.50 should be. Nothing crashed, so nobody reports a bug — they just quietly stop trusting the report. The cause is not your data. It is Excel guessing the file's encoding, and guessing wrong.</p>
 <h2>Excel needs a hint; the BOM is the hint</h2>
 <p>A plain UTF-8 file carries no label saying "I am UTF-8", so Excel falls back to a legacy Windows codepage and reads the ₦ sign's three bytes as three separate characters. The fix is a three-byte marker at the start of the file called a byte-order mark (BOM). Python has a codec for exactly this: <code>utf-8-sig</code>. Writing with it prepends the BOM; the rest of the file is ordinary UTF-8.</p>
@@ -22,4 +22,4 @@ with open("orders.csv", "w", newline="", encoding="utf-8-sig") as f:
         print(row["customer"], row["amount"])  # Ada ₦1,250.50</pre>
 <h2>The rule of thumb</h2>
 <p>Files that stay inside your own system: plain <code>utf-8</code>. Files a person will open in Excel, or files a person saved and sent to you: <code>utf-8-sig</code> in both directions. One word in the <code>open()</code> call, no installs, and the ₦ sign survives the trip. It pairs with the <a href="sqlite-order-log-python-stdlib.html">SQLite order log</a> — export from the database with <code>utf-8-sig</code> and the spreadsheet your customer actually reads finally matches your records.</p>
-<p>Building small-business automation like this is the day job at XanForge: lead alerts, order logs, and workflow tools in Python. More projects live on <a href="https://github.com/xanforge">github.com/xanforge</a>.</p></main><footer><p class="muted">© 2026 XanForge · AI Tool Maestro · Forge Browser. Built phone-first in Nigeria.</p></footer></body></html>
+<p>Building small-business automation like this is the day job at XanForge: lead alerts, order logs, and workflow tools in Python. More projects live on <a href="https://github.com/xanforge">github.com/xanforge</a>.</p></main><footer><p class="muted">© 2026 XanForge · AI Tool Maestro · Forge Browser.</p><p class="muted"><a href="../privacy.html">Privacy</a></p></footer></body></html>

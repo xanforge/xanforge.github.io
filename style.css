@@ -1,1 +1,31 @@
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eef7;line-height:1.65}a{color:#ffb347}header,footer{background:#0e1830;padding:18px 20px}nav a{margin-right:16px;text-decoration:none;font-weight:600}main{max-width:900px;margin:auto;padding:28px 20px 60px}.card{background:#13203c;border:1px solid #24365e;border-radius:16px;padding:22px;margin:18px 0}.btn{display:inline-block;background:#ff7a1a;color:#111;padding:12px 20px;border-radius:10px;font-weight:800;text-decoration:none}h1{font-size:2.2rem;line-height:1.15}h2{margin-top:1.6em}.muted{color:#a9b8cf}code{background:#1b2c4f;padding:2px 6px;border-radius:6px}pre{background:#1b2c4f;padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap}
+:root{--bg:#0b1220;--surface:#0e1830;--card:#13203c;--line:#24365e;--text:#e8eef7;--muted:#a9b8cf;--accent:#ff7a1a;--accent-2:#ffb347;--code:#1b2c4f;--on-accent:#111}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}a{color:var(--accent-2)}header,footer{background:var(--surface);padding:18px 20px}nav a{margin-right:16px;text-decoration:none;font-weight:600}main{max-width:900px;margin:auto;padding:28px 20px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0}.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:12px 20px;border-radius:10px;font-weight:800;text-decoration:none}h1{font-size:2.2rem;line-height:1.15}h2{margin-top:1.6em}.muted{color:var(--muted)}code{background:var(--code);padding:2px 6px;border-radius:6px}pre{background:var(--code);padding:16px;border-radius:12px;overflow:auto;white-space:pre-wrap}
+/* Simplification pass 2026-12-26: hierarchy, focus, tap targets, motion safety */
+html{scroll-behavior:auto}
+body{font-size:17px}
+header{padding:12px 20px}
+nav{display:flex;flex-wrap:wrap;gap:2px 18px;max-width:900px;margin:auto}
+nav a{margin:0;padding:8px 2px;min-height:40px;display:inline-flex;align-items:center}
+nav a[aria-current="page"]{color:#fff;text-decoration:underline;text-underline-offset:4px}
+main{padding-top:36px}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.02em;margin:.2em 0 .5em}
+h2{font-size:1.35rem;line-height:1.3;margin:0 0 .6em}
+.card>h2:first-child{margin-top:0}
+.card{padding:24px;margin:16px 0}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:4px 8px 4px 0;border:0;cursor:pointer;font:inherit}
+.btn.alt{background:var(--line);color:var(--text)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:12px;top:12px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);background:var(--accent);color:var(--on-accent);padding:10px 16px;font-weight:800;z-index:100000}
+.skip:focus{width:auto;height:auto;clip-path:none}
+img,svg,video{max-width:100%;height:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px 8px 0;vertical-align:top}
+.wrap{overflow-x:auto}
+input,select,textarea{font:inherit;min-height:44px}
+footer{font-size:.95rem}
+@media(max-width:640px){body{font-size:16px}main{padding:24px 16px 48px}.card{padding:18px}header,footer{padding-left:16px;padding-right:16px}nav{gap:0 14px}nav a{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){table{font-size:.92rem}th,td{padding:7px 6px 7px 0;overflow-wrap:anywhere}.status{white-space:normal}}
+.check span,.stat span{overflow-wrap:anywhere;min-width:0}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+@media(max-width:640px){li,p,td{overflow-wrap:anywhere}}

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SEV Journal Tracker — XanForge</title><meta name="description" content="Log SEV trades by grade and market, enforce 1:8 minimum RR, track win rate and export CSV. Data stays in your browser.">
 <meta name="google-adsense-account" content="ca-pub-3099958969351774">
-<link rel="stylesheet" href="style.css"><style>
+<link rel="stylesheet" href="style.css"><link rel="canonical" href="https://xanforge.github.io/sev-journal.html"><style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#0e1830;border:1px solid #24365e;border-radius:14px;padding:16px}.stat b{font-size:1.7rem;display:block;color:#ffb347}
 label{display:block;font-size:.85rem;color:#a9b8cf;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #24365e;background:#0b1220;color:#e8eef7;font-size:1rem}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.row{grid-template-columns:1fr}}
@@ -9,57 +9,57 @@ button{cursor:pointer;border:0}.btn2{background:#24365e;color:#e8eef7;padding:11
 table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 6px;border-bottom:1px solid #24365e;text-align:left;vertical-align:top}.wrap{overflow-x:auto}
 .ok{color:#7ee2a0}.bad{color:#ff8f9d}.warn{color:#ffd166}.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:#24365e;font-size:.78rem;font-weight:700}
 #rrBox{font-size:1.05rem;padding:14px;border-radius:12px;background:#0e1830;border:1px solid #24365e;margin-top:14px}
-</style></head><body>
-<header><nav><a href="index.html">Home</a><a href="forge-browser.html">Forge Browser</a><a href="forge-dashboard.html">Forge Dashboard</a><a href="sev-journal.html">SEV Journal</a><a href="blog/index.html">Blog</a><a href="about.html">About</a></nav></header>
-<main>
-<h1>📓 SEV Journal Tracker</h1>
-<p>Structure Engulfing Volume, journaled properly. <strong>Rule: no storyline = no trade. Below 1:8 RR = no trade.</strong> Grade A = QM / SNRC1 first touch. Grade B = SNRC2 / QMM confirmation, half risk. Your trades are stored only in this browser (localStorage) — export CSV to back them up.</p>
+</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="forge-browser.html">Forge Browser</a><a href="blog/index.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+<h1>SEV Journal Tracker</h1>
+<p>Structure Engulfing Volume, journaled properly. <strong>Rule: no storyline = no trade. Below 1:8 RR = no trade.</strong> Grade A = QM / SNRC1 first touch. Grade B = SNRC2 / QMM confirmation, half risk. Your trades are stored only in this browser (localStorage) — export CSV to back them up.</p><p><strong>Education and journaling only — not financial advice, and no profit is promised.</strong> Past logged results do not predict future results.</p><p class="muted">This is the no-account local journal. The full version is <a href="https://sev-radar.vercel.app">SEV Radar</a>.</p>
 
 <div class="grid" id="stats"></div>
 
-<div class="card"><h2>🧮 RR calculator — 1:8 gate</h2>
-<div class="row"><div><label>Direction</label><select id="cDir"><option value="long">Long / Buy</option><option value="short">Short / Sell</option></select></div>
-<div><label>Risk amount ($, optional)</label><input id="cRisk" type="number" step="any" placeholder="10"></div></div>
-<div class="row"><div><label>Entry</label><input id="cEntry" type="number" step="any" placeholder="2357.84"></div>
-<div><label>Stop loss (beyond the wick)</label><input id="cSL" type="number" step="any" placeholder="2340.25"></div></div>
-<label>Take profit (opposing level)</label><input id="cTP" type="number" step="any" placeholder="2600.04">
+<div class="card"><h2>RR calculator — 1:8 gate</h2>
+<div class="row"><div><label for="cDir">Direction</label><select id="cDir"><option value="long">Long / Buy</option><option value="short">Short / Sell</option></select></div>
+<div><label for="cRisk">Risk amount ($, optional)</label><input id="cRisk" type="number" step="any" placeholder="10"></div></div>
+<div class="row"><div><label for="cEntry">Entry</label><input id="cEntry" type="number" step="any" placeholder="2357.84"></div>
+<div><label for="cSL">Stop loss (beyond the wick)</label><input id="cSL" type="number" step="any" placeholder="2340.25"></div></div>
+<label for="cTP">Take profit (opposing level)</label><input id="cTP" type="number" step="any" placeholder="2600.04">
 <div id="rrBox">Enter entry, SL and TP to check the setup.</div>
 <p><button class="btn" id="useCalc" type="button">Use these levels in the trade form ↓</button></p></div>
 
-<div class="card"><h2 id="formTitle">➕ Log a trade</h2>
+<div class="card"><h2 id="formTitle">Log a trade</h2>
 <form id="tradeForm">
-<div class="row"><div><label>Date</label><input id="fDate" type="date" required></div>
-<div><label>Market</label><input id="fMarket" list="markets" placeholder="XAUUSD, GER40, V75, 1HZ100V…" required><datalist id="markets"><option>XAUUSD</option><option>GER40</option><option>EURUSD</option><option>GBPUSD</option><option>BTCUSD</option><option>V50</option><option>V75</option><option>V100</option><option>1HZ75V</option><option>1HZ100V</option><option>Step Index</option></datalist></div></div>
-<div class="row"><div><label>Direction</label><select id="fDir"><option value="long">Long / Buy</option><option value="short">Short / Sell</option></select></div>
-<div><label>Grade</label><select id="fGrade"><option value="A">A — QM / SNRC1 first touch</option><option value="B">B — SNRC2 / QMM, half risk</option><option value="Watch">Watch — not taken</option></select></div></div>
-<div class="row"><div><label>Entry model</label><select id="fModel"><option>SNRC1</option><option>SNRC2</option><option>QM</option><option>QMC</option><option>QMM</option></select></div>
-<div><label>Timeframe cascade</label><input id="fTF" placeholder="H4 → H1 → M15"></div></div>
-<div class="row"><div><label>Entry price</label><input id="fEntry" type="number" step="any" required></div>
-<div><label>Stop loss</label><input id="fSL" type="number" step="any" required></div></div>
-<div class="row"><div><label>Take profit</label><input id="fTP" type="number" step="any" required></div>
-<div><label>Risk ($)</label><input id="fRisk" type="number" step="any" placeholder="10"></div></div>
-<div class="row"><div><label>Result</label><select id="fResult"><option value="open">Open / planned</option><option value="win">Win</option><option value="loss">Loss</option><option value="be">Break-even</option><option value="skipped">Skipped</option></select></div>
-<div><label>Actual R (optional, overrides auto)</label><input id="fActualR" type="number" step="any" placeholder="e.g. 8.5 or -1"></div></div>
-<label>Storyline / notes — HTF level, engulfing zone, FRVP confirmation</label><textarea id="fNotes" rows="3" placeholder="H4 key level tapped, wick rejection, close beyond, breakout on H1…"></textarea>
+<div class="row"><div><label for="fDate">Date</label><input id="fDate" type="date" required></div>
+<div><label for="fMarket">Market</label><input id="fMarket" list="markets" placeholder="XAUUSD, GER40, V75, 1HZ100V…" required><datalist id="markets"><option>XAUUSD</option><option>GER40</option><option>EURUSD</option><option>GBPUSD</option><option>BTCUSD</option><option>V50</option><option>V75</option><option>V100</option><option>1HZ75V</option><option>1HZ100V</option><option>Step Index</option></datalist></div></div>
+<div class="row"><div><label for="fDir">Direction</label><select id="fDir"><option value="long">Long / Buy</option><option value="short">Short / Sell</option></select></div>
+<div><label for="fGrade">Grade</label><select id="fGrade"><option value="A">A — QM / SNRC1 first touch</option><option value="B">B — SNRC2 / QMM, half risk</option><option value="Watch">Watch — not taken</option></select></div></div>
+<div class="row"><div><label for="fModel">Entry model</label><select id="fModel"><option>SNRC1</option><option>SNRC2</option><option>QM</option><option>QMC</option><option>QMM</option></select></div>
+<div><label for="fTF">Timeframe cascade</label><input id="fTF" placeholder="H4 → H1 → M15"></div></div>
+<div class="row"><div><label for="fEntry">Entry price</label><input id="fEntry" type="number" step="any" required></div>
+<div><label for="fSL">Stop loss</label><input id="fSL" type="number" step="any" required></div></div>
+<div class="row"><div><label for="fTP">Take profit</label><input id="fTP" type="number" step="any" required></div>
+<div><label for="fRisk">Risk ($)</label><input id="fRisk" type="number" step="any" placeholder="10"></div></div>
+<div class="row"><div><label for="fResult">Result</label><select id="fResult"><option value="open">Open / planned</option><option value="win">Win</option><option value="loss">Loss</option><option value="be">Break-even</option><option value="skipped">Skipped</option></select></div>
+<div><label for="fActualR">Actual R (optional, overrides auto)</label><input id="fActualR" type="number" step="any" placeholder="e.g. 8.5 or -1"></div></div>
+<label for="fNotes">Storyline / notes — HTF level, engulfing zone, FRVP confirmation</label><textarea id="fNotes" rows="3" placeholder="H4 key level tapped, wick rejection, close beyond, breakout on H1…"></textarea>
 <div id="formRR"></div>
 <p><button class="btn" type="submit" id="saveBtn">Save trade</button> <button class="btn2" type="button" id="cancelEdit" hidden>Cancel edit</button></p>
 <p class="muted" id="formMsg" aria-live="polite"></p>
 </form></div>
 
-<div class="card"><h2>📊 Win rate by grade</h2><div class="wrap"><table id="byGrade"></table></div>
-<h2>📊 Win rate by market</h2><div class="wrap"><table id="byMarket"></table></div>
-<h2>📈 Cumulative R (closed trades)</h2><canvas id="curve" width="820" height="220" style="width:100%;background:#0e1830;border-radius:12px"></canvas></div>
+<div class="card"><h2>Win rate by grade</h2><div class="wrap"><table id="byGrade"></table></div>
+<h2>Win rate by market</h2><div class="wrap"><table id="byMarket"></table></div>
+<h2>Cumulative R (closed trades)</h2><canvas id="curve" width="820" height="220" style="width:100%;background:#0e1830;border-radius:12px"></canvas></div>
 
-<div class="card"><h2>🗂 Trades</h2>
-<div class="row"><div><label>Filter grade</label><select id="qGrade"><option value="">All grades</option><option>A</option><option>B</option><option>Watch</option></select></div>
-<div><label>Filter result</label><select id="qResult"><option value="">All results</option><option value="open">Open</option><option value="win">Win</option><option value="loss">Loss</option><option value="be">Break-even</option><option value="skipped">Skipped</option></select></div></div>
-<label>Search market / notes</label><input id="qSearch" placeholder="gold, QM, engulfing…">
+<div class="card"><h2>Trades</h2>
+<div class="row"><div><label for="qGrade">Filter grade</label><select id="qGrade"><option value="">All grades</option><option>A</option><option>B</option><option>Watch</option></select></div>
+<div><label for="qResult">Filter result</label><select id="qResult"><option value="">All results</option><option value="open">Open</option><option value="win">Win</option><option value="loss">Loss</option><option value="be">Break-even</option><option value="skipped">Skipped</option></select></div></div>
+<label for="qSearch">Search market / notes</label><input id="qSearch" placeholder="gold, QM, engulfing…">
 <p><button class="btn" id="exportCsv" type="button">⬇ Export CSV</button> <button class="btn2" id="exportJson" type="button">Export JSON backup</button> <label class="btn2" style="display:inline-block;margin:0">Import JSON<input id="importJson" type="file" accept=".json,application/json" hidden></label> <button class="btn2 danger" id="clearAll" type="button">Delete all</button></p>
 <div class="wrap"><table id="tradeTable"></table></div>
 <p class="muted" id="emptyMsg"></p></div>
 
 <p class="muted">SEV by Blxkhearted Xvn. Journaling tool only — not financial advice. Stats are only as honest as the trades you log; log losses too.</p>
-</main><footer><p class="muted">© 2026 XanForge · SEV Journal · Data never leaves your device.</p></footer>
+</main><footer><p class="muted">© 2026 XanForge · SEV Journal · Data never leaves your device.</p><p class="muted"><a href="privacy.html">Privacy</a></p><p class="muted"><a href="forge-dashboard.html">Forge Dashboard</a></p></footer>
 <script>
 "use strict";
 var KEY="sevJournal.v1", trades=[], editId=null;

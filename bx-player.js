@@ -9,7 +9,7 @@
     ['All In','all-in',25],['Static In My Shadow','static-in-my-shadow',17],
     ['Wordplay','wordplay',16],['Patience','patience',21],
     ['Read a Room','read-a-room',10],['Realist','realist',5],
-    ['Lyrical Heads','lyrical-heads',5],['Cold World','cold-world',18],
+    ['Lyrical Heads','lyrical-heads',5],
     ['15 Minutes','15-minutes',11],['Awful But Mine','awful-but-mine',8]
   ];
   var css='#bxp-btn{position:fixed;left:14px;bottom:14px;z-index:99999;background:#111;color:#f5c542;border:1px solid #f5c542;border-radius:999px;padding:10px 16px;font:600 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5)}'+
@@ -21,18 +21,17 @@
   '#bxp-list button:hover{background:#1d1d24}#bxp-list button.on{color:#f5c542;background:#1d1a10}'+
   '#bxp-ctl{display:flex;gap:8px;align-items:center}#bxp-ctl button{background:#1d1d24;color:#eee;border:1px solid #333;border-radius:8px;padding:7px 11px;cursor:pointer;font:inherit}'+
   '#bxp-now{flex:1;font-size:12px;color:#bbb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
-  '#bxp-panel a{color:#f5c542;font-size:12px}';
+  '#bxp-panel a{color:#f5c542;font-size:12px}'+'#bxp-btn:focus-visible,#bxp-panel button:focus-visible,#bxp-panel a:focus-visible{outline:3px solid #f5c542;outline-offset:2px}';
   var style=document.createElement('style');style.textContent=css;document.head.appendChild(style);
   var btn=document.createElement('button');btn.id='bxp-btn';btn.type='button';
-  btn.textContent='♪ BX Soundtrack';btn.setAttribute('aria-label','Open Blxkhearted Xvn soundtrack player');
+  btn.textContent='♪ BX Soundtrack';btn.setAttribute('aria-label','Open Blxkhearted Xvn soundtrack player');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','bxp-panel');
   var panel=document.createElement('div');panel.id='bxp-panel';
   panel.innerHTML='<h4>♪ Blxkhearted Xvn</h4><div class="sub">Soundtrack — tap a song to play. Witness is the voice.</div>'+
     '<div id="bxp-ctl"><button id="bxp-play" type="button" aria-label="Play or pause">▶</button>'+
     '<button id="bxp-next" type="button" aria-label="Next track">⏭</button>'+
     '<button id="bxp-mute" type="button" aria-label="Mute or unmute">🔊</button>'+
     '<span id="bxp-now">Pick a track</span></div><div id="bxp-list"></div>'+
-    '<a href="https://audiomack.com/blxkheartedxvn/song/wordplay-daily-16-day-3" target="_blank" rel="noopener">Audiomack</a> · '+
-    '<a href="https://www.bandlab.com/track/b5b9144c-4a6b-420d-b8e1-aa535c33b256" target="_blank" rel="noopener">BandLab</a>';
+    '<a href="https://audiomack.com/blxkheartedxvn/song/wordplay-daily-16-day-3" target="_blank" rel="noopener">Audiomack</a>';
   document.body.appendChild(btn);document.body.appendChild(panel);
   var audio=new Audio();audio.preload='none';var idx=-1;
   var list=panel.querySelector('#bxp-list'),now=panel.querySelector('#bxp-now'),
@@ -77,5 +76,6 @@
   playBtn.onclick=function(){if(idx<0)play(0);else if(audio.paused)audio.play();else audio.pause()};
   panel.querySelector('#bxp-next').onclick=function(){play((idx+1+tracks.length)%tracks.length)};
   muteBtn.onclick=function(){audio.muted=!audio.muted;muteBtn.textContent=audio.muted?'🔇':'🔊'};
-  btn.onclick=function(){panel.classList.toggle('open')};
+  btn.onclick=function(){var o=panel.classList.toggle('open');btn.setAttribute('aria-expanded',o)};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){panel.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
 })();

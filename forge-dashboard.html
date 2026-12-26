@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Forge Dashboard — Forge Browser</title><meta name="description" content="Forge Browser dashboard: download, tester feedback, Pro waitlist, changelog and Play Store / AdMob launch checklist.">
-<meta name="google-adsense-account" content="ca-pub-3099958969351774">
+<meta name="robots" content="noindex,nofollow"><meta name="google-adsense-account" content="ca-pub-3099958969351774">
 <link rel="stylesheet" href="style.css"><style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#0e1830;border:1px solid #24365e;border-radius:14px;padding:16px}.stat b{font-size:1.6rem;display:block;color:#ffb347}
 label{display:block;font-size:.85rem;color:#a9b8cf;margin:10px 0 4px}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid #24365e;background:#0b1220;color:#e8eef7;font-size:1rem}
@@ -10,14 +10,14 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 6px;
 .ok{color:#7ee2a0}.warn{color:#ffd166}.bar{height:14px;background:#0b1220;border:1px solid #24365e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ff7a1a}
 .check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #24365e}.check input{width:auto;margin-top:5px;transform:scale(1.3)}
 .stars button{background:none;font-size:1.8rem;color:#5b6f8f;padding:2px}.stars button.on{color:#ffb347}
-</style></head><body>
-<header><nav><a href="index.html">Home</a><a href="forge-browser.html">Forge Browser</a><a href="forge-dashboard.html">Forge Dashboard</a><a href="sev-journal.html">SEV Journal</a><a href="blog/index.html">Blog</a><a href="about.html">About</a></nav></header>
-<main>
-<h1>🔥 Forge Dashboard</h1>
-<p>Forge Browser control room: downloads, tester feedback, Pro waitlist, changelog and the Play Store launch checklist.</p>
+</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="forge-browser.html">Forge Browser</a><a href="blog/index.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+<h1>Forge Dashboard</h1>
+<p>Forge Browser control room: downloads, tester feedback, Pro waitlist, changelog and the Play Store launch checklist.</p><p class="muted"><strong>Tester-only page.</strong> Feedback and waitlist entries are stored only in this browser — nothing is sent to a server. Export the CSV to share entries with the developer.</p>
 
 <div class="grid">
-<div class="stat"><span class="muted">Current version</span><b>0.3.8</b><span class="muted">5.6 MB · Android 8.0+</span></div>
+<div class="stat"><span class="muted">Current version</span><b>0.4.0</b><span class="muted">6.3 MB · Android 8.0+</span></div>
 <div class="stat"><span class="muted">Downloads from this device</span><b id="dlCount">0</b><span class="muted">Counted locally in your browser</span></div>
 <div class="stat"><span class="muted">Total public downloads</span><b>—</b><span class="muted">Not tracked yet. No fake numbers: real totals start when Forge is on Play / analytics is added.</span></div>
 <div class="stat"><span class="muted">Tester feedback saved</span><b id="fbCount">0</b><span class="muted">On this device</span></div>
@@ -25,47 +25,47 @@ table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:9px 6px;
 <div class="stat"><span class="muted">Pro waitlist (this device)</span><b id="wlCount">0</b><span class="muted">Local only until a backend is connected</span></div>
 </div>
 
-<div class="card"><h2>⬇ Get Forge Browser</h2>
+<div class="card"><h2>Get Forge Browser</h2>
 <p><button class="btn" type="button" data-forge-download style="font-size:1.1rem;padding:14px 24px">⬇ Download Forge Browser APK</button> <a class="btn" href="forge-browser.html" style="background:#24365e;color:#e8eef7">Features</a></p>
 <p class="muted" data-download-status aria-live="polite"></p>
 <p class="muted">Free with ads: watch 3 short rewarded ads to unlock downloads for 24 hours. Pro removes ads and keeps downloads always unlocked — join the waitlist below. Note: this debug build serves Google <em>test</em> ads; real ads switch on after Play listing + AdMob app review.</p></div>
 
-<div class="card"><h2>🧪 Tester feedback</h2>
+<div class="card"><h2>Tester feedback</h2>
 <p class="muted">Testing Forge? Tell us what broke. Saved on this device — use Export to send it to the developer. For the Play closed test we need 12 testers for 14 days, so your name/email here helps.</p>
 <form id="fbForm">
-<div class="row"><div><label>Your name</label><input id="fbName" placeholder="Name or nickname"></div>
-<div><label>Email (for Play closed test)</label><input id="fbEmail" type="email" placeholder="you@example.com"></div></div>
-<div class="row"><div><label>Phone model</label><input id="fbPhone" placeholder="e.g. Infinix SMART 8"></div>
-<div><label>Forge version</label><input id="fbVersion" value="0.3.8"></div></div>
+<div class="row"><div><label for="fbName">Your name</label><input id="fbName" placeholder="Name or nickname"></div>
+<div><label for="fbEmail">Email (for Play closed test)</label><input id="fbEmail" type="email" placeholder="you@example.com"></div></div>
+<div class="row"><div><label for="fbPhone">Phone model</label><input id="fbPhone" placeholder="e.g. Infinix SMART 8"></div>
+<div><label for="fbVersion">Forge version</label><input id="fbVersion" value="0.4.0"></div></div>
 <label>Rating</label><div class="stars" id="stars"><button type="button" data-s="1">★</button><button type="button" data-s="2">★</button><button type="button" data-s="3">★</button><button type="button" data-s="4">★</button><button type="button" data-s="5">★</button></div>
-<label>What worked / what broke?</label><textarea id="fbText" rows="4" required placeholder="Quick-access tiles, video download button, news feed, short videos, crashes…"></textarea>
+<label for="fbText">What worked / what broke?</label><textarea id="fbText" rows="4" required placeholder="Quick-access tiles, video download button, news feed, short videos, crashes…"></textarea>
 <p><button class="btn" type="submit">Save feedback</button></p><p class="muted" id="fbMsg" aria-live="polite"></p>
 </form>
 <p><button class="btn2" id="fbExport" type="button">⬇ Export feedback CSV</button> <button class="btn2 danger" id="fbClear" type="button">Clear feedback</button></p>
 <div class="wrap"><table id="fbTable"></table></div></div>
 
-<div class="card"><h2>⭐ Forge Pro waitlist</h2>
+<div class="card"><h2>Forge Pro waitlist</h2>
 <p>Pro = no ads, downloads always unlocked, no 3-ad gate. Price not final yet — waitlist members hear first and get launch pricing.</p>
-<form id="wlForm"><div class="row"><div><label>Name</label><input id="wlName" placeholder="Name or nickname"></div>
-<div><label>Email</label><input id="wlEmail" type="email" required placeholder="you@example.com"></div></div>
+<form id="wlForm"><div class="row"><div><label for="wlName">Name</label><input id="wlName" placeholder="Name or nickname"></div>
+<div><label for="wlEmail">Email</label><input id="wlEmail" type="email" required placeholder="you@example.com"></div></div>
 <p><button class="btn" type="submit">Join waitlist</button></p><p class="muted" id="wlMsg" aria-live="polite"></p></form>
 <p class="muted">Honest note: this static page has no server yet, so entries are stored in this browser only. Export them before clearing browser data. A real backend form replaces this at Play launch.</p>
 <p><button class="btn2" id="wlExport" type="button">⬇ Export waitlist CSV</button> <button class="btn2 danger" id="wlClear" type="button">Clear waitlist</button></p>
 <div class="wrap"><table id="wlTable"></table></div></div>
 
-<div class="card"><h2>🚀 Play Store + AdMob launch checklist</h2>
+<div class="card"><h2>Play Store + AdMob launch checklist</h2>
 <p class="muted" id="checkSummary"></p><div class="bar"><i id="checkBar" style="width:0%"></i></div><div id="checklist"></div>
 <p class="muted">Progress is saved in this browser. Items marked done were verified during the build; untick anything that regresses.</p></div>
 
-<div class="card"><h2>📝 Changelog</h2>
-<h3>0.3.8 — 12 Dec 2026 · current</h3><ul><li>Download links stay in Forge: file links and download buttons download in-app, no silent Chrome handoff.</li><li>131 tests passing.</li></ul><h3>0.3.7 — 12 Dec 2026</h3><ul><li>Premium ember/glass UI, haptics, spring motion, skeleton shimmer, personalized greeting, dynamic day/night theme.</li><li>Status Saver auto-locates the .Statuses folder; thumbnail grid with filters.</li><li>Smart summary (on-device), PIN lock, tab carousel, split tabs, widget, screenshot annotate, background music, converter, novel reader, clipboard, per-site stats.</li><li>Local tools: price tracker, job alerts, crypto/forex, expenses, habit streaks, accent themes. Cloud sync/extensions/AI chat honest coming soon.</li><li>126 tests passing.</li></ul><h3>0.3.6 — 12 Dec 2026</h3><ul><li>Phone file manager: media access, scan, Photos/Videos/Music/Documents/Downloads/Apps/Zips/WhatsApp/Instagram counts + sizes.</li><li>Junk clean picker: cache, large files/videos, old downloads, duplicates.</li><li>111 tests passing.</li></ul><h3>0.3.3 — 12 Dec 2026</h3><ul><li>Every quick-access tile hardened; brand logos; real news + short videos; crash log.</li></ul>
+<div class="card"><h2>Changelog</h2><h3>0.4.0 — current shipped APK</h3><p>The download on this site. A v1.2 build is coded and in testing; it has not shipped as an APK yet.</p>
+<h3>0.3.8 — 12 Dec 2026</h3><ul><li>Download links stay in Forge: file links and download buttons download in-app, no silent Chrome handoff.</li><li>131 tests passing.</li></ul><h3>0.3.7 — 12 Dec 2026</h3><ul><li>Premium ember/glass UI, haptics, spring motion, skeleton shimmer, personalized greeting, dynamic day/night theme.</li><li>Status Saver auto-locates the .Statuses folder; thumbnail grid with filters.</li><li>Smart summary (on-device), PIN lock, tab carousel, split tabs, widget, screenshot annotate, background music, converter, novel reader, clipboard, per-site stats.</li><li>Local tools: price tracker, job alerts, crypto/forex, expenses, habit streaks, accent themes. Cloud sync/extensions/AI chat honest coming soon.</li><li>126 tests passing.</li></ul><h3>0.3.6 — 12 Dec 2026</h3><ul><li>Phone file manager: media access, scan, Photos/Videos/Music/Documents/Downloads/Apps/Zips/WhatsApp/Instagram counts + sizes.</li><li>Junk clean picker: cache, large files/videos, old downloads, duplicates.</li><li>111 tests passing.</li></ul><h3>0.3.3 — 12 Dec 2026</h3><ul><li>Every quick-access tile hardened; brand logos; real news + short videos; crash log.</li></ul>
 <h3>0.3.2 — 12 Dec 2026</h3><ul><li>Crash/freeze fixes: intent links, renderer recovery, media scanner throttling, missing WebView handlers. 89 tests.</li></ul>
 <h3>0.3.1 — 12 Dec 2026</h3><ul><li>AdMob integrated: 3 rewarded ads unlock downloads for 24 hours, banner on home/downloads, capped interstitials, consent flow. Debug build = test ads.</li></ul>
 <h3>0.3.0 — 12 Dec 2026</h3><ul><li>Chrome-style features: omnibox autocomplete, tab groups, reading list, offline pages, QR share, screenshot, voice search, per-site settings, phishing warnings, picture-in-picture, download scheduling, force-dark, zoom. 70 tests.</li></ul>
 <h3>0.2.0 — 12 Dec 2026</h3><ul><li>Phoenix × Titanium merge: floating download button with count, WhatsApp Status Saver, file manager/player, ad blocker, data saver, incognito, reader mode, themes, session restore. 54 tests.</li></ul>
 <h3>0.1.0 — 12 Dec 2026</h3><ul><li>First MVP: browser shell, tabs, download queue, media detection, Free/Pro layer.</li></ul>
 <p class="muted">Honest exclusions: no Chrome extensions, no torrent/magnet support, no YouTube/DRM downloading, no Google sync, no password vault. Forge downloads only media pages openly serve.</p></div>
-</main><footer><p class="muted">© 2026 XanForge · Forge Browser by Blxkhearted Xvn · Feedback and waitlist data stay on your device.</p></footer>
+</main><footer><p class="muted">© 2026 XanForge · Forge Browser by Blxkhearted Xvn · Feedback and waitlist data stay on your device.</p><p class="muted"><a href="privacy.html">Privacy</a></p><p class="muted"><a href="sev-journal.html">SEV Journal</a></p></footer>
 <script src="download.js"></script>
 <script>
 "use strict";
@@ -84,7 +84,7 @@ var FB="forgeFeedback.v1",feedback=load(FB),rating=0;
 document.querySelectorAll("#stars button").forEach(function(b){b.onclick=function(){rating=parseInt(b.dataset.s,10);document.querySelectorAll("#stars button").forEach(function(x){x.classList.toggle("on",parseInt(x.dataset.s,10)<=rating)})}});
 $("fbForm").addEventListener("submit",function(e){e.preventDefault();
 feedback.unshift({date:new Date().toISOString().slice(0,10),name:$("fbName").value.trim(),email:$("fbEmail").value.trim(),phone:$("fbPhone").value.trim(),version:$("fbVersion").value.trim(),rating:rating,text:$("fbText").value.trim()});
-store(FB,feedback);renderFb();e.target.reset();$("fbVersion").value="0.3.8";rating=0;document.querySelectorAll("#stars button").forEach(function(x){x.classList.remove("on")});
+store(FB,feedback);renderFb();e.target.reset();$("fbVersion").value="0.4.0";rating=0;document.querySelectorAll("#stars button").forEach(function(x){x.classList.remove("on")});
 $("fbMsg").innerHTML="<span class='ok'>Saved ✅ Thank you — export CSV to send it in.</span>"});
 function renderFb(){$("fbCount").textContent=feedback.length;var rs=feedback.map(function(f){return f.rating}).filter(Boolean);
 $("fbAvg").textContent=rs.length?(rs.reduce(function(a,b){return a+b},0)/rs.length).toFixed(1)+" ★":"—";
@@ -117,7 +117,7 @@ var ITEMS=[
 ["listing","Store listing: screenshots, description, data-safety form, 'contains ads'",false],
 ["admob-review","Link AdMob app to Play listing + pass AdMob app review (real ads)",false],
 ["consent","AdMob privacy messaging for EEA/UK/Switzerland configured",false],
-["payments","AdSense/AdMob payment profile + Nigerian USD domiciliary bank (before $100)",false],
+["payments","AdSense/AdMob payment profile + USD domiciliary bank (before $100)",false],
 ["production","Production release approved on Google Play",false]];
 var CK="forgeChecklist.v1",checks={};try{checks=JSON.parse(localStorage.getItem(CK)||"{}")}catch(e){}
 ITEMS.forEach(function(it){if(!(it[0] in checks))checks[it[0]]=it[2]});

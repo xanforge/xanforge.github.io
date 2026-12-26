@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alien Season — Music Life Sim · XanForge</title>
 <meta name="description" content="A music life simulation game: take an underground rapper from phone recordings and street gigs to charting songs and stardom.">
-<meta name="google-adsense-account" content="ca-pub-3099958969351774"><meta name="theme-color" content="#07070d"><link rel="manifest" href="music-life-sim.webmanifest"><link rel="icon" href="alien-season-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="alien-season-icon.svg">
+<meta name="google-adsense-account" content="ca-pub-3099958969351774"><meta name="theme-color" content="#07070d"><link rel="canonical" href="https://alien-season.vercel.app/"><link rel="manifest" href="music-life-sim.webmanifest"><link rel="icon" href="alien-season-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="alien-season-icon.svg">
 <style>
 :root{--bg:#07070d;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--txt:#f4f1ff;--mut:#a7a3c2;--ember:#ff5a2a;--gold:#ffb02e;--vio:#8b5cf6;--grn:#2ee6a8;--red:#ff4d6d}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(800px 450px at -10% 10%,rgba(255,90,42,.28),transparent 55%),var(--bg);color:var(--txt);min-height:100vh}
@@ -37,9 +37,12 @@ input,select{background:rgba(0,0,0,.4);border:1px solid var(--line);color:#fff;b
 .toast.show{transform:translateX(-50%)}
 canvas{width:100%;height:130px}
 footer{color:var(--mut);text-align:center;padding:24px;font-size:.88rem}
-</style></head><body>
-<header><nav><a href="index.html">Home</a><a href="forge-browser.html">Forge Browser</a><a href="sev-journal.html">SEV Journal</a><a href="music-life-sim.html"><b style="color:#fff">Music Life Sim</b></a><a href="blog/index.html">Blog</a><a href="about.html">About</a></nav></header>
-<main>
+:focus-visible{outline:3px solid #f5c542;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.skip{position:absolute;left:12px;top:12px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);background:#f5c542;color:#111;padding:10px 16px;font-weight:800;z-index:100000}.skip:focus{width:auto;height:auto;clip-path:none}header nav{display:flex;flex-wrap:wrap;gap:2px 16px}header nav a{color:#ffb347;text-decoration:none;font-weight:600;padding:8px 2px}header nav a[aria-current='page']{color:#fff;text-decoration:underline}
+</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav aria-label="Main"><a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="forge-browser.html">Forge Browser</a><a href="blog/index.html">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
 <section class="hero">
 <div class="kicker">XanForge presents · Music Life Sim</div>
 <h1>Alien Season</h1>
@@ -64,7 +67,7 @@ footer{color:var(--mut);text-align:center;padding:24px;font-size:.88rem}
 </div>
 <p class="mut" id="tip"></p></section>
 
-<section class="card" style="margin-top:14px"><h2>🧬 Life — age, people, choices</h2>
+<section class="card" style="margin-top:14px"><h2>Life — age, people, choices</h2>
 <p class="mut">Every year brings a life event. Music is the career, but family, friends, love, rivals and health decide the story. Grow old, protect the legacy.</p>
 <div class="actions">
 <button id="actAgeUp" class="grn">🎂 Age up 1 year<small>Yearly streams, bills, ageing, and a life choice.</small></button>
@@ -76,18 +79,18 @@ footer{color:var(--mut);text-align:center;padding:24px;font-size:.88rem}
 </div><div id="rels" style="margin-top:12px"></div>
 <div class="row" style="margin-top:12px"><button class="dark" id="installBtn" style="text-align:center">📲 Install app (offline)</button></div>
 <p class="mut" id="legacyLine"></p></section>
-<section class="card" style="margin-top:14px"><h2>📈 Your chart</h2><canvas id="chartCanvas" width="640" height="130"></canvas><div id="songs"></div></section>
+<section class="card" style="margin-top:14px"><h2>Your chart</h2><canvas id="chartCanvas" width="640" height="130"></canvas><div id="songs"></div></section>
 </div>
 
 <div>
-<section class="card"><h2>🛠 Upgrades</h2><div id="shop"></div></section>
-<section class="card" style="margin-top:14px"><h2>🗞 The story so far</h2><div id="log"></div>
+<section class="card"><h2>Upgrades</h2><div id="shop"></div></section>
+<section class="card" style="margin-top:14px"><h2>The story so far</h2><div id="log"></div>
 <div class="row" style="margin-top:12px"><button class="dark" id="beatBtn" style="text-align:center">▶ Play beat</button><button class="dark" id="resetBtn" style="text-align:center">↺ New career</button></div>
 <p class="mut">Progress saves automatically on this device. No account, no real photo, no real name — just the music.</p></section>
 </div>
 </div>
 </main>
-<footer>© 2026 XanForge · Alien Season is a fictional life sim. Any resemblance to the grind is intentional.</footer>
+<footer>© 2026 XanForge · Alien Season is a fictional life sim. Any resemblance to the grind is intentional.<p class="muted"><a href="privacy.html">Privacy</a></p><p class="muted"><a href="sev-journal.html">SEV Journal</a></p></footer>
 
 <div class="modal" id="eventModal" role="dialog" aria-modal="true"><div class="sheet"><div class="kicker">Life happens</div><h2 id="evTitle" style="font-size:1.5rem;margin-top:8px"></h2><p class="mut" id="evBody"></p><div class="actions" id="evChoices" style="grid-template-columns:1fr"></div></div></div>
 <div class="toast" id="toast"></div>
@@ -310,4 +313,4 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("music-life-si
 
 load();if(!S.log.length)log("Career starts underground. Record the first song.");
 render();
-</script></body></html>
+</script><script src="bx-player.js"></script></body></html>
