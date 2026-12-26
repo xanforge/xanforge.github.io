@@ -1,8 +1,8 @@
 // Forge Browser APK download: the APK is hosted in this site as base64 text
-// in downloads/forge-browser.apk.b64.part01..10 and reassembled here into a
-// real .apk file. To update the APK, replace all 10 parts together.
+// in downloads/forge-browser.apk.b64.part001..160 and reassembled here into a
+// real .apk file. To update the APK, replace all 160 parts together.
 (function () {
-  var PARTS = 10;
+  var PARTS = 160;
   function setStatus(msg) {
     document.querySelectorAll("[data-download-status]").forEach(function (el) {
       el.textContent = msg;
@@ -15,8 +15,8 @@
       var chunks = [];
       for (var p = 1; p <= PARTS; p++) {
         btn.textContent = "Downloading… " + Math.round((p - 1) / PARTS * 100) + "%";
-        setStatus("Downloading Forge Browser (6.3 MB), part " + p + " of " + PARTS + "… keep this page open.");
-        var name = "downloads/forge-browser.apk.b64.part" + String(p).padStart(2, "0");
+        setStatus("Downloading Forge Browser (5.7 MB), part " + p + " of " + PARTS + "… keep this page open.");
+        var name = "downloads/forge-browser.apk.b64.part" + String(p).padStart(3, "0");
         var res = await fetch(name);
         if (!res.ok) res = await fetch("https://xanforge.github.io/" + name);
         if (!res.ok) throw new Error("HTTP " + res.status + " on part " + p);
